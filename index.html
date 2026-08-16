@@ -1,0 +1,2391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Net Defteri — TYT/YKS Hata Analizi</title>
+<meta name="description" content="Yanlışlarını kaydet, zayıf konularını gör, 2028'e kadar hatırla.">
+<meta name="theme-color" content="#1a1a19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Net Defteri">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAEW0lEQVR4nO3dMXoTRxzGYUkPB0iLG3pqTpDcIxUl5DCBkop7JCegpqeR25wgpOAxMUKyZ3dmtDOf37ff8RS//Xssyav9bgA3N8+/br0H6h2Pt/ut97DJBgT8NGwR+NV+oIiftmvF3fWHiJhzesbdZWEhU6JH2IfWC4qZUj1aaXaHCJkaraZ1kwktZmq1aqjqrhAyPdRM69UTWsz0UtPWqqDFTG9rG1sctJi5ljWtLQpazFzb0uaKgxYzW1nSXlHQYmZrpQ0+GrSYGUVJi83f+oYtPRi06cxoHmvyYtBiZlQPtenIQZSzQZvOjO5Soz8FLWZmca5VRw6i/BC06cxsTps1oYkiaKJ8D9pxg1ndb9eEJoqgiXLY7Rw3mN9dwyY0UQRNFEETZe/8TBITmiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiCJoogiaKoIkiaKI823oDzO/Nh8+rrnv/+mXjnXhyEhXWhnyqZdiOHKzSKubWawmaxVoG2HpNQRNF0CzSYzq3XFvQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRRBE8V/rEzsxdtPq6/98u5Vw52MQ9ATqgn5dI20sB05JtMi5p7rbU3QE+kVX1LUgiaKoCfRe4qmTGlBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFEETRQf8F/pl9//WnXdPx9/a7wT7hP0QmtDPr1e2H04cixQG3OvtfifoAv1CFDU7QmaKIIu0HOSmtJtCZoogiaKoIkiaKIImiiCJoqgiSJoogiaKIImiqCJImiiTPkB/8Ovf6667t+//2i8E0YzVdBrQz69Xti5pjly1Mbcay3GMkXQPQIUdaYpgoZSwwfdc5Ka0nmGDxqWEDRRBE0UQRNF0EQRNFEETRRBE0XQRBE0UQRNFEETRdBEETRRBE0UQRNF0EQRNFGGD7rnIwdK1+75JZmla39596rbHpas//71y257aLH28EH3MsKzOUb5NtneN0uJVjfKFEGL75sRwtvt+k7pWvubm+dft95EqRb/pV17c7T4XsHam+PF20/Ve9jt6m+QNx8+V++h9c0xVdB3Rni23dqwW076mrBbTvu1YfeY9FMGDZdMcYaGUoImiqCJImiiCJooh+Pxdr/1JqCF4/F2b0ITRdBEETRRDrvdt7PH1huBGncNm9BEETRRvgft2MGs7rdrQhNF0ET5IWjHDmZz2qwJTZSfgjalmcW5Vs9OaFEzukuNOnIQ5WLQpjSjeqjNBye0qBnNY006chDl0aBNaUZR0mLRhBY1WyttsPjIIWq2sqS9RWdoUXNtS5tb/EehqLmWNa2tepVD1PS2trHVL9uJml5q2moSpUfy0kKLIdnkjRXTmlqtGmoeomnNEq2HYfO3vk1rSvVopWt8pjXn9Bx6V5um4n7arvWbe5Pjgbifhi2On0OcdwWeYYS/n/4DFrYvH0vBLtkAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEsklEQVR4nO3dMXbTWACFYdtnFkBLGnpqVjDsg4oSZjEDJRX7YFZATU/jtKxgoMgJJzG2I+m9J+npfl8fW8X99eSEhP1uZW5unv9c+hpo53i83S99DQ8tejHGzm63bBSzv7HRc83cMcz2ZobPGHOF0PxNDJ8SrUNo9uKGT02tQqj+ooZPS7VDONR8MeOntdobq1KT4bOEGqdB8Qlg/CylxvaKAjB+lla6wckBGD9rUbLFSQEYP2szdZOjAzB+1mrKNkcFYPys3diNDg7A+OnFmK0OCsD46c3QzT4ZgPHTqyHbrfpPIaA3VwNw96d3T234YgDGz1Zc27JHIKKdDcDdn625tGknANH+CMDdn606t20nANEeBeDuz9adbtwJQLTfAbj7k+Lh1p0ARBMA0Q67nccf8txv3glANAEQTQBEEwDR9j4Ak8wJQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQLS/lr4AMrz79K3o6z++fVnpSh7zpxFpqnT4p2qH4BGIZmqPv8VrCoAmWoy/xWsLgGgCoLqWd//a7yEAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAovmVyI168f5r0dd///Cq0pWsmwA2pnT4p6+z9RA8Am1IrfG3fs01EcBGtBzqliMQANEEsAFz3KG3egoIgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGh+I6yiZ2++FH39j8+vK10JQwmggtLhn76OEObjEahQrfG3fk3OE0CBlkMVwTwEQDQBTDTHHdop0J4AiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAonX9K5GHv/8t+vr///un0pXQqy4DKB3+6esIIVd3j0C1xt/6NelDVwG0HKoIMnUVANTWTQBz3KGdAnm6CQBaEADRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEK2bAOb441Vj3uPH59cNr2Tce3z/8KrxlYx7j49vXza8krrv0U0Ara3tr8PNEdhQcwQ2Rs3AugrASC/b8khb2t/cPP+59EWMVfPv99SI6tmbLxWu5E5pVC/ef610JXWievfpW4UrudMiqi4DuLe2vw5dGkLNE6U0hNonSmkIrU6UrgOAUl19BoDaBEA0ARBNAEQ7HI+3+6UvApZwPN7unQBEEwDRBEA0ARDtsNvdfRhY+kJgTvebdwIQTQBE+x2AxyBSPNy6E4BojwJwCrB1pxt3AhDtjwCcAmzVuW07AYh2NgCnAFtzadNOAKJdDMApwFZc2/LVE0AE9O6pDXsEItqTATgF6NWQ7Q46AURAb4ZudvAjkAjoxZitjvoMIALWbuxGR38IFgFrNWWbk74LJALWZuomJ38bVASsRckWi34OIAKWVrrB4h+EiYCl1Nhe1fH6zzaYQ82bbtV/CuE0oLXaG2s2WKcBNbW6uTa/YwuBEq2fKmZ7ZBECY8z1OD37M7sQuGbuz5GLfmgVA7vdst88Wd13bUSxbWv7TuEvDfI/NUcJF0cAAAAASUVORK5CYII=">
+<link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22Net%20Defteri%20%5Cu2014%20TYT%2FYKS%20Hata%20Analizi%22%2C%22short_name%22%3A%22Net%20Defteri%22%2C%22description%22%3A%22Yanlislarini%20kaydet%2C%20zayif%20konularini%20gor%2C%20unutma.%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%230d0d0d%22%2C%22theme_color%22%3A%22%231a1a19%22%2C%22lang%22%3A%22tr%22%2C%22dir%22%3A%22ltr%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEsklEQVR4nO3dMXbTWACFYdtnFkBLGnpqVjDsg4oSZjEDJRX7YFZATU%2FjtKxgoMgJJzG2I%2Bm9J%2Bnpfl8fW8X99eSEhP1uZW5unv9c%2Bhpo53i83S99DQ8tejHGzm63bBSzv7HRc83cMcz2ZobPGHOF0PxNDJ8SrUNo9uKGT02tQqj%2BooZPS7VDONR8MeOntdobq1KT4bOEGqdB8Qlg%2FCylxvaKAjB%2Blla6wckBGD9rUbLFSQEYP2szdZOjAzB%2B1mrKNkcFYPys3diNDg7A%2BOnFmK0OCsD46c3QzT4ZgPHTqyHbrfpPIaA3VwNw96d3T234YgDGz1Zc27JHIKKdDcDdn625tGknANH%2BCMDdn606t20nANEeBeDuz9adbtwJQLTfAbj7k%2BLh1p0ARBMA0Q67nccf8txv3glANAEQTQBEEwDR9j4Ak8wJQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQLS%2Flr4AMrz79K3o6z%2B%2BfVnpSh7zpxFpqnT4p2qH4BGIZmqPv8VrCoAmWoy%2FxWsLgGgCoLqWd%2F%2Fa7yEAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAovmVyI168f5r0dd%2F%2F%2FCq0pWsmwA2pnT4p6%2Bz9RA8Am1IrfG3fs01EcBGtBzqliMQANEEsAFz3KG3egoIgGgCIJoAiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGh%2BI6yiZ2%2B%2BFH39j8%2BvK10JQwmggtLhn76OEObjEahQrfG3fk3OE0CBlkMVwTwEQDQBTDTHHdop0J4AiCYAogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAonX9K5GHv%2F8t%2Bvr%2F%2F%2Fun0pXQqy4DKB3%2B6esIIVd3j0C1xt%2F6NelDVwG0HKoIMnUVANTWTQBz3KGdAnm6CQBaEADRBEA0ARBNAEQTANEEQDQBEE0ARBMA0QRANAEQTQBEEwDRBEA0ARBNAEQTANEEQDQBEK2bAOb441Vj3uPH59cNr2Tce3z%2F8KrxlYx7j49vXza8krrv0U0Ara3tr8PNEdhQcwQ2Rs3AugrASC%2Fb8khb2t%2FcPP%2B59EWMVfPv99SI6tmbLxWu5E5pVC%2Fef610JXWievfpW4UrudMiqi4DuLe2vw5dGkLNE6U0hNonSmkIrU6UrgOAUl19BoDaBEA0ARBNAEQ7HI%2B3%2B6UvApZwPN7unQBEEwDRBEA0ARDtsNvdfRhY%2BkJgTvebdwIQTQBE%2Bx2AxyBSPNy6E4BojwJwCrB1pxt3AhDtjwCcAmzVuW07AYh2NgCnAFtzadNOAKJdDMApwFZc2%2FLVE0AE9O6pDXsEItqTATgF6NWQ7Q46AURAb4ZudvAjkAjoxZitjvoMIALWbuxGR38IFgFrNWWbk74LJALWZuomJ38bVASsRckWi34OIAKWVrrB4h%2BEiYCl1Nhe1fH6zzaYQ82bbtV%2FCuE0oLXaG2s2WKcBNbW6uTa%2FYwuBEq2fKmZ7ZBECY8z1OD37M7sQuGbuz5GLfmgVA7vdst88Wd13bUSxbWv7TuEvDfI%2FNUcJF0cAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAYAAAD0eNT6AAAPI0lEQVR4nO3cMZbjRBiFUXWfWQDpdEJOzApgH0SEwGKAkIh9wAqIyUmGlBUwBH08o2lstyVLqqr%2F3buBUamD97lseJjo0tPT2%2FetnwFgC%2B%2Fe%2Ff3Q%2Bhn4P3%2BURgw8wDOB0IaXfgBjD7CMKNifF7wDgw%2BwLUGwPS90AwYf4FiC4H5e4EpGH6APYmAdL20Bow%2FQNzFwOy%2FqFUYfYExi4Dov5wLDD1CDEDjPS5kx%2BgC1iYGPvIjJ8AOkEQLhAWD4AbIlh0DkwQ0%2FAHOJIRB1YMMPwDVJIRBxUMMPwBIJIfDY%2BgH2ZvwBWCphO8oWTsIfD4D9Vb0NKHcoww%2FAHqqFQKmvAIw%2FAHuptjElaqbaHwWAvlW4DRj%2BBsD4A3C0CtszdABU%2BAMAMKbRN2jIK4zRXzoAtYz4lcBwNwDGH4DejLhNQwXAiC8YgAyjbdQQVxajvVQAso3wlUD3NwDGH4DRjLBdXQfACC8QAM7pfcO6DYDeXxwAvKbnLesyAHp%2BYQCwRK%2Bb1l0A9PqiAGCtHretqwDo8QUBwBZ627huAqC3FwMAW%2Btp67oIgJ5eCADsqZfNax4AvbwIADhKD9vXNAB6eAEA0ELrDWwWAK0PDgCttdzCJgFg%2FAHgWatNPDwAjD8AfKrFNh4aAMYfAM47eiMPCwDjDwDXHbmVhwSA8QeA2xy1mc3%2FPwAAwPF2DwCf%2FgFgmSO2c9cAMP4AsM7eG7pbABh%2FALjPnlvqNwAAEGiXAPDpHwC2sdembh4Axh8AtrXHtm4aAMYfAPax9cb6DQAABNosAHz6B4B9bbm1mwSA8QeAY2y1ub4CAIBAdweAT%2F8AcKwtttcNAAAEuisAfPoHgDbu3eDVAWD8AaCte7bYVwAAEGhVAPj0DwB9WLvJbgAAINDiAPDpHwD6smab3QAAQKBFAeDTPwD0aelGuwEAgEA3B4BP%2FwDQtyVb7QYAAALdFAA%2B%2FQPAGG7dbDcAABBIAABAoFcDwPU%2FAIzllu12AwAAga4GgE%2F%2FADCm1zbcDQAABBIAABDoYgC4%2FgeAsV3bcjcAABBIAABAoLMB4PofAGq4tOluAAAgkAAAgED%2FCwDX%2FwBQy7ltdwMAAIEEAAAEEgAAEOiTAPD9PwDU9HLj3QAAQCABAACBBAAABPoQAL7%2FB4Da5lvvBgAAAgkAAAgkAAAgkAAAgECP0%2BQHgACQ4rT5bgAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACPfh%2FAABAHjcAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABDoTesHACDHd7%2F82foRPvj52y9aP0JTD09Pb9%2B3fggA6upp9C9JjAEBAMDmRhj9c5JCQAAAsKlRx38uIQT8CBCAzVQY%2F2mqc45r3AAAcLeqg1n5JsANAAB3qTr%2B01T7bAIAAK6oGgECAIDVqo7jSxXPKQAAWKXiKF5T7bwCAIDFqo1hIgEAADeqFD4CAAACCQAAFqn0KXiNKucXAAAQSAAAQCABAMDNqlx%2F36vCexAAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACB3rR%2BAICjff79H60f4RN%2F%2FfRl60cgkAAAIvQ2%2BnPzZxMDHEUAAGX1PPqXnJ5ZCLA3vwEAShpx%2FOc%2B%2F%2F6P4c9A3wQAUE6l4ax0FvoiAIAyqn5qrngm2hMAQAnVR7L6%2BTieAAAYhAhgSwIAGF7SMCadlX0JAGBoiYOYeGa2JwCAYRlCWE8AAAxI%2FHAvAQAAgQQAMCSfgL0D7iMAACCQAACAQAIAGI6r74%2B8C9YSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAQSAAAQSAAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAECgN60fAFJ99s1vrR%2FhE%2F%2F8%2BnXrRwAOJADgQL2N%2Ftz82cQA1CcAYGc9j%2F4lp2cWAlCX3wDAjkYc%2F7nPvvlt%2BDMA5wkA2Eml4ax0FuCZAICNVf3UXPFMkEwAwIaqj2T180ESAQAsIgKgBgEAG0kaxqSzQlUCADaQOIiJZ4ZKBADcyRACIxIAwGriB8YlAAAgkACAO%2FgE7B3AqAQAAAQSAAAQSADASq6%2BP%2FIuYDwCAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAg0JvWD0B7j1%2F92PoRPvj39x9aPwJABAEQqqfRn5s%2FlxgA2I8ACNLr6F9yel4hALA9vwEIMdr4zz1%2B9ePQzw%2FQIwEQoMp4VjkHQA8EQGEVPzlXOw9AKwKgqMpDWflsAEcRAAxJBADcRwAUlDKOKecE2IMAKCZtFNPOC7AVAVCIMQTgVgKA4QkfgOUEAAAEEgBFpH8KTj8%2FwFICAAACCQAACCQACnD9%2Fcx7ALidAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQAACAQAIAAAIJAAAIJAAAIJAAAIBAAgAAAgkAAAgkAAAgkAAAgEACAAACCQAACCQAACCQACjg399%2FaP0IXTj6Pfzz69eH%2Fns9O%2Fpd%2FPXTl4f%2Bez07%2Bl38%2FO0Xh%2F57varwHgQAAAQSAAAQSAAUkf41QKvz%2Bxqg3TvwNUC7d1Dh%2BvseVc4vAAAgkAAoJPUWoPW5k28BWp89%2BRag9dmrfApeqtK5BQAABBIAxbT%2BNHy0Xs7b%2BpNwC72cufUn4RZ6OXOlT8O3qHZeAVBQL6O4t97O2csgHqG3s%2FYyiEfo7azVRvGSiucUAEX1No5b6%2FV8vQ3jHno9Y2%2FDuIdez1hxHOeqnk8AFNbrSN6r93P1OpBb6P1svQ7kFno%2FW9WRrHquaRIA5fU%2BlkuNcp7eh3KNUc7U%2B1CuMcqZqo1ltfO8JAACjDKarxntHKMM5i1GO8sog3mL0c5SZTSrnOOah6ent%2B9bPwTHefzqx9aPsNhow3%2FOZ9%2F81voRVhlt%2BM%2F5%2FPs%2FWj%2FCKqMN%2Fznf%2FfJn60dYLGH4TwRAqBFCoMLwvzRKCFQY%2FpdGCYEKw%2F%2FSCCGQNPwnAoCuYqDi6F%2FSWwxUHP1LeouBiqN%2FSU8xkDj6cwIAAAL5ESAABBIAABBIAABAIAEAAIEEAAAEEgAAEEgAAEAgAQAAgQQAAAR6fPfu74fWDwEAHOfdu78f3AAAQCABAACBBAAABBIAABBIAABAIAEAAIEEAAAEepym5%2F8esPWDAAD7O22%2BGwAACCQAACCQAACAQAIAAAJ9CAA%2FBASA2uZb7wYAAAIJAAAIJAAAINAnAeB3AABQ08uNdwMAAIEEAAAEEgAAEOh%2FAeB3AABQy7ltdwMAAIEEAAAEOhsAvgYAgBoubbobAAAIJAAAINDFAPA1AACM7dqWuwEAgEACAAACXQ0AXwMAwJhe23A3AAAQ6NUAcAsAAGO5ZbvdAABAIAEAAIFuCgBfAwDAGG7dbDcAABDo5gBwCwAAfVuy1W4AACDQogBwCwAAfVq60W4AACDQ4gBwCwAAfVmzzW4AACDQqgBwCwAAfVi7yW4AACDQ6gBwCwAAbd2zxXfdAIgAAGjj3g32FQAABLo7ANwCAMCxttheNwAAEGiTAHALAADH2GpzN7sBEAEAsK8tt9ZXAAAQaNMAcAsAAPvYemM3vwEQAQCwrT22dZevAEQAAGxjr031GwAACLRbALgFAID77Lmlu94AiAAAWGfvDd39KwARAADLHLGdfgMAAIEOCQC3AABwm6M287AbABEAANcduZWHfgUgAgDgvKM38vDfAIgAAPhUi21s8iNAEQAAz1ptYrP%2FCkAEAJCu5RY2%2Fc8ARQAAqVpvYPP%2FD0DrFwAAR%2Bth%2B5oHwDT18SIA4Ai9bF4XATBN%2FbwQANhLT1vXTQBMU18vBgC21NvGdRUA09TfCwKAe%2FW4bd0FwDT1%2BaIAYI1eN63LAJimfl8YANyq5y3rNgCmqe8XBwDX9L5hXQfANPX%2FAgHgpRG2q%2FsHnHt6evu%2B9TMAwCUjDP9J9zcAcyO9WACyjLZRQwXANI33ggGob8RtGu6B53wlAEBLIw7%2FyXA3AHMjv3gAxjb6Bg0dANM0%2Fh8AgPFU2J7hDzDnKwEA9lRh%2BE%2BGvwGYq%2FSHAaAv1Tam1GHm3AYAsIVqw39S8lBzQgCANaoO%2F0mprwDOqf4HBGB7CdtR%2FoBzbgMAuCZh%2BE9iDjonBACYSxr%2Bk7gDzwkBgGyJw38Se%2FA5IQCQJXn4T%2BJfwJwQAKjN8H%2FkRVwgBgBqMPrneSmvEAIAYzL813k5C4gBgL4Z%2Fdt5USuJAYA%2BGP11vLQNiAGAYxn9%2B3mBOxAEANsy%2BNvzQg8gCACWMfj784IbEQUAz4x9G156pwQCUIWB79N%2FmkBSSSjwkLoAAAAASUVORK5CYII%3D%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D'>
+<style>
+/* ============================================================
+   Net Defteri — arayüz
+   Hedef: Android, 360dp genişlik (Redmi 10C ve Galaxy A55 aynı)
+   Redmi 10C zayıf bir işlemci taşıyor: blur yok, ağır gölge yok,
+   animasyonlar yalnızca transform/opacity.
+   ============================================================ */
+:root{
+  color-scheme:light;
+  --bg:#f4f4f1; --card:#ffffff; --card-2:#fafaf8; --line:#e6e5df;
+  --ink:#12120f; --ink-2:#5a5953; --ink-3:#8d8b84;
+  --grid:#eceae3; --axis:#d6d4cc;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300;
+  --good:#0ca30c; --warn:#fab219; --crit:#d03b3b;
+  --ok-ink:#006300; --crit-ink:#b02c2c; --warn-ink:#8a5b00;
+  --ok-bg:#eaf6ea; --crit-bg:#fdeceb; --warn-bg:#fdf4e3; --info-bg:#eaf1fb;
+  --seq-hi:#0d366b; --seq-mh:#1c5cab; --seq-ml:#2a78d6; --seq-lo:#86b6ef;
+  --accent:#2a78d6; --on-accent:#ffffff; --accent-soft:#e8f0fc;
+  --r-card:20px; --r-fld:14px;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+  --nav-h:64px;
+}
+@media (prefers-color-scheme:dark){ :root:where(:not([data-theme="light"])){
+  color-scheme:dark;
+  --bg:#0e0e0d; --card:#1a1a19; --card-2:#212120; --line:#2e2e2b;
+  --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#8d8b84;
+  --grid:#282826; --axis:#3a3a37;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0f9b0f;
+  --ok-ink:#39c439; --crit-ink:#ef8080; --warn-ink:#e8ae3c;
+  --ok-bg:#132213; --crit-bg:#2a1616; --warn-bg:#241d0e; --info-bg:#111d2e;
+  --seq-hi:#9ec5f4; --seq-mh:#6da7ec; --seq-ml:#3987e5; --seq-lo:#1c5cab;
+  --accent:#3987e5; --accent-soft:#16283f;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e0e0d; --card:#1a1a19; --card-2:#212120; --line:#2e2e2b;
+  --ink:#ffffff; --ink-2:#c3c2b7; --ink-3:#8d8b84;
+  --grid:#282826; --axis:#3a3a37;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0f9b0f;
+  --ok-ink:#39c439; --crit-ink:#ef8080; --warn-ink:#e8ae3c;
+  --ok-bg:#132213; --crit-bg:#2a1616; --warn-bg:#241d0e; --info-bg:#111d2e;
+  --seq-hi:#9ec5f4; --seq-mh:#6da7ec; --seq-ml:#3987e5; --seq-lo:#1c5cab;
+  --accent:#3987e5; --accent-soft:#16283f;
+}
+/* Galaxy A55 AMOLED: gerçek siyah hem daha güzel görünür hem pil yer */
+:root[data-theme="amoled"]{
+  color-scheme:dark;
+  --bg:#000000; --card:#0c0c0c; --card-2:#141414; --line:#262626;
+  --ink:#ffffff; --ink-2:#c9c8be; --ink-3:#8d8b84;
+  --grid:#1e1e1e; --axis:#333;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0f9b0f;
+  --ok-ink:#39c439; --crit-ink:#ef8080; --warn-ink:#e8ae3c;
+  --ok-bg:#0c1a0c; --crit-bg:#1e1010; --warn-bg:#191408; --info-bg:#0a1522;
+  --seq-hi:#9ec5f4; --seq-mh:#6da7ec; --seq-ml:#3987e5; --seq-lo:#1c5cab;
+  --accent:#3987e5; --accent-soft:#101f31;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;
+  font-size:15px;line-height:1.5;padding-top:var(--safe-t);
+  -webkit-font-smoothing:antialiased}
+.app{max-width:640px;margin:0 auto;padding:8px 14px calc(var(--nav-h) + 22px + var(--safe-b))}
+
+/* ---------- başlık ---------- */
+header{display:flex;align-items:center;gap:8px;padding:10px 2px 14px}
+header h1{font-size:20px;margin:0;letter-spacing:-.02em;font-weight:700}
+header .sp{margin-left:auto;display:flex;gap:8px}
+.ico{background:var(--card);border:1px solid var(--line);color:var(--ink-2);border-radius:14px;
+  width:44px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0;
+  transition:transform .12s ease}
+.ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico:active{transform:scale(.93)}
+
+/* ---------- alt gezinme (Material 3 hissi) ---------- */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);
+  border-top:1px solid var(--line);display:flex;
+  padding:8px 2px calc(6px + var(--safe-b));height:calc(var(--nav-h) + var(--safe-b))}
+nav button{flex:1;background:none;border:none;color:var(--ink-3);font-family:inherit;font-size:10.5px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;cursor:pointer;min-width:0}
+nav .pill{width:52px;height:30px;border-radius:999px;display:grid;place-items:center;position:relative;
+  transition:background-color .16s ease}
+nav button[aria-selected="true"] .pill{background:var(--accent-soft)}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;
+  stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected="true"]{color:var(--accent);font-weight:650}
+nav button span.lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav .badge{position:absolute;top:0;right:4px;background:var(--crit);color:#fff;
+  border-radius:999px;font-size:10px;min-width:18px;height:18px;display:grid;place-items:center;
+  padding:0 5px;font-weight:700;border:2px solid var(--card)}
+
+.panel{display:none}
+.panel.on{display:block;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- kartlar ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:18px 16px;margin-bottom:12px}
+.card>h2{font-size:17px;margin:0 0 4px;letter-spacing:-.015em;font-weight:700;line-height:1.3}
+.hint{color:var(--ink-3);font-size:13px;margin:0 0 14px;line-height:1.5}
+.card>h2+.hint{margin-top:4px}
+.card.flat{background:none;border:none;padding:0}
+
+/* ---------- kahraman alanı ---------- */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:20px 18px;margin-bottom:12px}
+.hero .ust{font-size:13px;color:var(--ink-3);margin-bottom:6px}
+.hero .buyuk{font-size:34px;font-weight:750;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.hero .alt{font-size:14px;color:var(--ink-2);line-height:1.5}
+.hero.vurgu{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.hero.vurgu .ust,.hero.vurgu .alt{color:rgba(255,255,255,.88)}
+.hero.vurgu .buyuk{color:#fff}
+
+/* ---------- form ---------- */
+label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:7px;font-weight:600}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--r-fld);
+  background:var(--card-2);color:var(--ink);font-family:inherit;font-size:16px;min-height:50px}
+select{appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);
+  background-position:calc(100% - 19px) 52%,calc(100% - 14px) 52%;background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;padding-right:38px}
+textarea{resize:vertical;min-height:88px;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:var(--card)}
+input::placeholder,textarea::placeholder{color:var(--ink-3)}
+.fld{margin-bottom:14px}
+.row{display:grid;gap:10px;margin-bottom:14px}
+.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:400px){.r3{grid-template-columns:1fr 1fr}}
+
+/* ---------- düğmeler ---------- */
+.btn{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--r-fld);
+  padding:0 20px;min-height:52px;cursor:pointer;font-size:16px;font-weight:650;font-family:inherit;
+  width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease,opacity .12s ease}
+.btn:active{transform:scale(.975);opacity:.9}
+.btn.sec{background:var(--card-2);border:1.5px solid var(--line);color:var(--ink);font-weight:600}
+.btn.sm{min-height:42px;font-size:14px;padding:0 15px;width:auto;border-radius:11px}
+.btn.tehlike{color:var(--crit-ink);border-color:var(--crit)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap}
+.btnrow .btn{width:auto;flex:1 1 130px}
+.qc .acts .btn.esit{flex:1 1 0;min-width:0;padding:0 8px;font-size:14px}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* yapışkan kaydet çubuğu — uzun ekranda başparmak menzilinde kalsın */
+.sticky{position:sticky;bottom:calc(var(--nav-h) + var(--safe-b) + 8px);z-index:20;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-fld);
+  padding:10px;margin-top:14px}
+
+/* ---------- segment ---------- */
+.seg{display:flex;background:var(--card-2);border:1px solid var(--line);border-radius:15px;
+  padding:4px;margin-bottom:14px;gap:4px}
+.seg button{flex:1;background:none;border:none;min-height:44px;border-radius:11px;font-family:inherit;
+  font-size:14.5px;color:var(--ink-2);cursor:pointer;font-weight:600;transition:background-color .14s ease}
+.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);font-weight:700;
+  box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* ---------- çipler ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--card-2);color:var(--ink-2);
+  border-radius:13px;padding:0 15px;min-height:46px;font-size:14px;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:7px;transition:transform .12s ease}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:650}
+.chip.mini{min-height:38px;padding:0 13px;font-size:13px;border-radius:11px}
+
+/* ---------- tablo ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--ink-3);font-weight:600;font-size:11.5px;padding:8px;
+  border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.05em}
+td{padding:12px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* ---------- bildirim kutuları ---------- */
+.note{padding:13px 15px;border-radius:15px;font-size:13.5px;line-height:1.55;margin:12px 0;
+  background:var(--info-bg);color:var(--ink-2);border:1px solid transparent}
+.note b{color:var(--ink)}
+.note.ok{background:var(--ok-bg)} .note.ok b{color:var(--ok-ink)}
+.note.bad{background:var(--crit-bg)} .note.bad b{color:var(--crit-ink)}
+.note.uyari{background:var(--warn-bg)} .note.uyari b{color:var(--warn-ink)}
+
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;
+  border:1px solid var(--line);color:var(--ink-2);background:var(--card-2);white-space:nowrap}
+.tag.ok{background:var(--ok-bg);color:var(--ok-ink);border-color:transparent}
+.tag.bad{background:var(--crit-bg);color:var(--crit-ink);border-color:transparent}
+
+.empty{color:var(--ink-3);font-size:14px;padding:32px 18px;text-align:center;line-height:1.6;
+  border:1.5px dashed var(--line);border-radius:var(--r-card)}
+.empty .em{font-size:30px;display:block;margin-bottom:10px;opacity:.75}
+
+/* ---------- grafik ---------- */
+.chart{width:100%;overflow-x:auto}
+svg{display:block;max-width:100%;height:auto}
+.barlab{font-size:11.5px;fill:var(--ink-2);font-variant-numeric:tabular-nums;font-weight:600}
+.axlab{font-size:11px;fill:var(--ink-3)}
+.catname{font-size:12px;fill:var(--ink)}
+.bar-track{background:var(--grid);border-radius:4px;height:7px;width:100%;margin-top:6px;overflow:hidden}
+.bar-mini{height:7px;border-radius:4px;background:var(--seq-ml);display:block}
+.pri{font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+
+/* ---------- fotoğraf ---------- */
+.foto-al{border:2px dashed var(--line);border-radius:var(--r-card);padding:30px 16px;text-align:center;
+  color:var(--ink-3);font-size:14.5px;cursor:pointer;background:var(--card-2);line-height:1.5;
+  transition:border-color .14s ease,transform .12s ease}
+.foto-al:active{border-color:var(--accent);color:var(--accent);transform:scale(.99)}
+.foto-al .em{font-size:30px;display:block;margin-bottom:10px}
+.foto-on{position:relative;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);background:var(--card-2)}
+.foto-on img{width:100%;display:block;max-height:340px;object-fit:contain}
+.foto-sil{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.68);color:#fff;border:none;
+  border-radius:999px;width:38px;height:38px;font-size:19px;cursor:pointer;line-height:1}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:12px;border:1px solid var(--line);
+  cursor:pointer;display:block;flex:0 0 auto}
+
+/* ---------- soru kartı ---------- */
+.qc{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:var(--card-2)}
+.qc .top{display:flex;gap:12px;align-items:flex-start}
+.qc .meta{flex:1;min-width:0}
+.qc .konu{font-weight:700;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
+.qc .alt{font-size:12.5px;color:var(--ink-3);margin-top:3px;line-height:1.45}
+.qc .not{font-size:13.5px;color:var(--ink-2);margin-top:10px;line-height:1.5;
+  background:var(--card);border-radius:11px;padding:10px 12px}
+.qc .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.qc.due{border-color:var(--accent);border-width:1.5px}
+
+/* ---------- ilerleme ---------- */
+.ilerle{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
+.ilerle .cizgi{flex:1;height:8px;background:var(--grid);border-radius:5px;overflow:hidden}
+.ilerle .dolu{height:8px;background:var(--accent);border-radius:5px;transition:width .3s ease}
+.ilerle .yazi{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- seri (streak) ---------- */
+.seri{display:flex;gap:5px;margin-top:10px}
+.seri i{flex:1;height:28px;border-radius:7px;background:var(--grid);display:grid;place-items:center;
+  font-style:normal;font-size:9.5px;color:var(--ink-3)}
+.seri i.var{background:var(--accent);color:#fff;font-weight:700}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:80;display:none;
+  align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.modal img{max-width:100%;max-height:88vh;border-radius:12px}
+.modal .kapat{position:absolute;top:calc(14px + var(--safe-t));right:14px;background:rgba(255,255,255,.18);
+  color:#fff;border:none;border-radius:999px;width:46px;height:46px;font-size:22px;cursor:pointer}
+
+/* ---------- metin blokları ---------- */
+pre.prompt{background:var(--card-2);border:1px solid var(--line);border-radius:15px;padding:14px;
+  font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:360px;overflow:auto;
+  font-family:ui-monospace,Menlo,Consolas,monospace;margin:0;color:var(--ink-2)}
+.cevap{background:var(--card-2);border:1px solid var(--line);border-radius:15px;padding:16px;
+  font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:var(--ink-2)}
+.cevap b{color:var(--ink)}
+details{border:1px solid var(--line);border-radius:15px;padding:14px 15px;margin-top:12px;background:var(--card-2)}
+summary{cursor:pointer;font-size:14px;color:var(--ink-2);font-weight:600;min-height:24px}
+details[open] summary{margin-bottom:12px}
+.prose{font-size:14px;color:var(--ink-2);line-height:1.7}
+.prose p{margin:0 0 12px} .prose p:last-child{margin-bottom:0} .prose b{color:var(--ink)}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;bottom:calc(var(--nav-h) + var(--safe-b) + 16px);left:50%;
+  transform:translateX(-50%) translateY(8px);background:var(--ink);color:var(--bg);
+  padding:13px 20px;border-radius:999px;font-size:14px;font-weight:550;opacity:0;
+  transition:opacity .2s ease,transform .2s ease;pointer-events:none;z-index:90;
+  max-width:88vw;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;
+  border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1 id="baslik">Net Defteri</h1>
+    <div class="sp">
+      <button class="ico" id="temaBtn" aria-label="Tema değiştir"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" fill="currentColor" stroke="none"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></button>
+      <button class="ico" id="kurBtn" aria-label="Yedek durumu"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ================= BUGÜN ================= -->
+  <section class="panel on" id="p-bugun"><div id="bugunBody"></div></section>
+
+  <!-- ================= EKLE ================= -->
+  <section class="panel" id="p-ekle">
+    <div class="seg" role="tablist">
+      <button role="tab" aria-selected="true" data-e="soru">Soru / yanlış</button>
+      <button role="tab" aria-selected="false" data-e="deneme">Deneme sonucu</button>
+    </div>
+
+    <div id="e-soru">
+      <div class="card">
+        <h2>Sorunun fotoğrafı</h2>
+        <p class="hint">Kamerayla çek ya da galeriden seç. Fotoğraf küçültülüp cihazında saklanır — internete gitmez (sen AI'ya göndermeyi seçmedikçe).</p>
+        <input type="file" id="fotoInput" accept="image/*" capture="environment" class="sr">
+        <div id="fotoAlan"></div>
+      </div>
+
+      <div class="card">
+        <h2>Ne oldu?</h2>
+        <p class="hint">Doğru cevabı <b>cevap anahtarından</b> yaz. Sistem cevabı asla kendi bulmaya çalışmaz. Arka arkaya birçok soru gireceksen: fotoğraf → ders/konu → durum → neden → doğru cevap, kaydet, sıradaki. Kaynak bir kez yazınca hatırlanır.</p>
+
+        <div class="row r2">
+          <div><label>Ders</label><select id="f_ders"></select></div>
+          <div><label>Konu</label><select id="f_konu"></select></div>
+        </div>
+        <div class="fld"><label>Kaynak</label><input id="f_kaynak" list="kaynaklar" placeholder="3D TYT Deneme 4" enterkeyhint="done"><datalist id="kaynaklar"></datalist></div>
+
+        <div class="fld"><label>Durum</label><div class="chips" id="f_durum"></div></div>
+        <div class="fld"><label>Neden kaçırdın? — en önemli alan</label><div class="chips" id="f_hata"></div></div>
+        <div class="row r2">
+          <div><label>Senin</label><select id="f_benim"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+          <div><label>Doğru</label><select id="f_dogru"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div>
+        </div>
+
+        <details style="margin-bottom:14px"><summary>Daha fazla detay <span class="tag">opsiyonel</span></summary>
+          <p class="hint" style="margin-top:9px">Hiçbiri zorunlu değil. Boş bırakıp hemen kaydedebilirsin — tarih otomatik bugün olarak eklenir.</p>
+          <div class="row r2" style="margin-top:9px">
+            <div><label>Soru no</label><input id="f_no" inputmode="numeric" placeholder="17"></div>
+            <div><label>Zorluk</label><select id="f_zor"><option value="orta">Orta</option><option value="kolay">Kolay</option><option value="zor">Zor</option></select></div>
+          </div>
+          <div class="fld"><label>Tarih</label><input type="date" id="f_tarih"></div>
+          <div class="fld" style="margin-top:14px"><label>Hangi beceride takıldın? <span class="tag">2028 Maarif</span></label>
+            <div class="chips" id="f_beceri"></div></div>
+          <div class="fld" style="margin-top:14px"><label>Not</label>
+            <textarea id="f_not" placeholder="Örn: yamuk formülünü karıştırdım."></textarea></div>
+        </details>
+        <div id="gecmisUyari"></div>
+        <div class="sticky"><button class="btn" id="ekleBtn">
+          <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+          Kaydet ve tekrar listesine al</button></div>
+      </div>
+    </div>
+
+    <div id="e-deneme" style="display:none">
+      <div class="card">
+        <h2>Deneme sonucu</h2>
+        <p class="hint">Ders ders doğru / yanlış gir. Net otomatik hesaplanır (4 yanlış 1 doğruyu götürür).</p>
+        <div class="fld"><label>Hangi sınav?</label><div class="chips" id="d_sinav"></div></div>
+        <div class="row r2">
+          <div><label>Deneme adı</label><input id="d_ad" placeholder="Limit TYT Deneme 2"></div>
+          <div><label>Tarih</label><input type="date" id="d_tarih"></div>
+        </div>
+        <div class="fld"><label>Süre (dakika, opsiyonel)</label><input id="d_sure" inputmode="numeric" placeholder="165"></div>
+        <div id="denemeGirisi"></div>
+        <div class="note" id="denemeCanli">Net: 0,00</div>
+        <button class="btn" id="denemeEkleBtn">Denemeyi kaydet</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ANALİZ ================= -->
+  <section class="panel" id="p-analiz">
+    <div class="seg" role="tablist" id="analizSeg">
+      <button role="tab" aria-selected="true" data-a="oncelik">Öncelik</button>
+      <button role="tab" aria-selected="false" data-a="ders">Ders ders</button>
+      <button role="tab" aria-selected="false" data-a="deneme">Denemeler</button>
+    </div>
+    <div id="analizBody"></div>
+  </section>
+
+  <!-- ================= ARŞİV ================= -->
+  <section class="panel" id="p-arsiv">
+    <div class="card">
+      <h2>Arşiv</h2>
+      <p class="hint">Kaydettiğin her şey burada. 2028'de bugünkü soruna buradan ulaşırsın.</p>
+      <div class="fld"><input id="ara" placeholder="Ara: konu, not, kaynak, ders…" enterkeyhint="search"></div>
+      <div class="chips" id="arsivFiltre"></div>
+    </div>
+    <div id="arsivBody"></div>
+  </section>
+
+  <!-- ================= AI ================= -->
+  <section class="panel" id="p-ai">
+    <div class="card">
+      <h2>Yapay zekaya sor</h2>
+      <p class="hint">Anahtarın varsa doğrudan buradan sorar. Yoksa metni üretip kopyalarsın.</p>
+      <div id="guvenSkor"></div>
+      <div class="fld"><label>Hangi soru?</label><select id="ai_secim"></select></div>
+      <div class="fld"><label>Sorgu tipi</label><select id="ai_tip">
+        <option value="tek">Bu soruyu açıkla — hatamı bul</option>
+        <option value="toplu">Tüm kaydıma bak — zayıf noktalarımı çıkar</option>
+        <option value="kavram">Konuyu tazele — anlat ve test et</option>
+      </select></div>
+      <div class="fld"><label>Nerede takıldın? (opsiyonel)</label><input id="ai_takil" placeholder="ikinci adımdan sonra"></div>
+      <div id="kartAlan"></div>
+      <div class="btnrow">
+        <button class="btn" id="aiSorBtn">Doğrudan sor</button>
+        <button class="btn sec" id="aiUretBtn">Metni üret</button>
+      </div>
+      <div id="aiCikti" style="margin-top:13px"></div>
+    </div>
+    <div class="card">
+      <h2>Yapay zekaya hangi derste ne kadar güvenilir?</h2>
+      <p class="hint">Kırmızı bölgede modelin çözümünü <b>asla</b> tek başına doğru kabul etme.</p>
+      <div id="guvenTablo"></div>
+      <details><summary>Neden ders sorularında yanılıyor?</summary><div id="nedenYanilir"></div></details>
+    </div>
+  </section>
+
+  <!-- ================= AYARLAR ================= -->
+  <section class="panel" id="p-ayar"><div id="ayarBody"></div></section>
+</div>
+
+<nav role="tablist" id="nav"></nav>
+<div class="modal" id="modal"><button class="kapat" id="modalX">×</button><img id="modalImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   NET DEFTERİ — TYT/YKS hata analiz ve hafıza sistemi
+   Tek dosya · çevrimdışı · ücretsiz · veri yalnızca cihazda
+   ========================================================================== */
+
+/* ---------------- Sınav yapısı ----------------
+   Dersler sınavla birlikte adlandırılır: "TYT Matematik" ile "AYT Matematik"
+   ayrı derslerdir; konuları, hataların ve hafızan ayrı tutulur.
+   TYT: 120 soru / 165 dk · AYT: 160 soru / 180 dk (alanına göre 80'ini çözersin)
+   Puanlama: 4 yanlış 1 doğruyu götürür. ------------------------------------ */
+const ALANLAR = {say:"Sayısal", ea:"Eşit Ağırlık", soz:"Sözel"};
+const TUM_ALAN = ["say","ea","soz"];
+/* tur: "sayisal" = video çözümüyle bağımsız kontrol edebildiğin dersler (yanlış AI açıklaması zararsız risk).
+   "sozel" = başka bir bağımsız kontrolün olmadığı, bilgi/yorum temelli dersler — burada AI'nin
+   tuttur(a)madığı bir açıklama HİÇ gösterilmez (bkz. aiSor() içindeki güvenlik kapısı). */
+const DERSLER = {
+  "TYT Türkçe":      {sinav:"TYT", kisa:"Türkçe",     soru:40, grup:"Türkçe",       alan:TUM_ALAN, tur:"sozel"},
+  "TYT Matematik":   {sinav:"TYT", kisa:"Matematik",  soru:30, grup:"Matematik",    alan:TUM_ALAN, tur:"sayisal"},
+  "TYT Geometri":    {sinav:"TYT", kisa:"Geometri",   soru:10, grup:"Matematik",    alan:TUM_ALAN, tur:"sayisal"},
+  "TYT Tarih":       {sinav:"TYT", kisa:"Tarih",      soru:5,  grup:"Sosyal",       alan:TUM_ALAN, tur:"sozel"},
+  "TYT Coğrafya":    {sinav:"TYT", kisa:"Coğrafya",   soru:5,  grup:"Sosyal",       alan:TUM_ALAN, tur:"sozel"},
+  "TYT Felsefe":     {sinav:"TYT", kisa:"Felsefe",    soru:5,  grup:"Sosyal",       alan:TUM_ALAN, tur:"sozel"},
+  "TYT Din":         {sinav:"TYT", kisa:"Din Kültürü",soru:5,  grup:"Sosyal",       alan:TUM_ALAN, tur:"sozel"},
+  "TYT Fizik":       {sinav:"TYT", kisa:"Fizik",      soru:7,  grup:"Fen",          alan:TUM_ALAN, tur:"sayisal"},
+  "TYT Kimya":       {sinav:"TYT", kisa:"Kimya",      soru:7,  grup:"Fen",          alan:TUM_ALAN, tur:"sayisal"},
+  "TYT Biyoloji":    {sinav:"TYT", kisa:"Biyoloji",   soru:6,  grup:"Fen",          alan:TUM_ALAN, tur:"sayisal"},
+  "AYT Matematik":   {sinav:"AYT", kisa:"Matematik",  soru:30, grup:"AYT Matematik",alan:["say","ea"], tur:"sayisal"},
+  "AYT Geometri":    {sinav:"AYT", kisa:"Geometri",   soru:10, grup:"AYT Matematik",alan:["say","ea"], tur:"sayisal"},
+  "AYT Fizik":       {sinav:"AYT", kisa:"Fizik",      soru:14, grup:"AYT Fen",      alan:["say"], tur:"sayisal"},
+  "AYT Kimya":       {sinav:"AYT", kisa:"Kimya",      soru:13, grup:"AYT Fen",      alan:["say"], tur:"sayisal"},
+  "AYT Biyoloji":    {sinav:"AYT", kisa:"Biyoloji",   soru:13, grup:"AYT Fen",      alan:["say"], tur:"sayisal"},
+  "AYT Edebiyat":    {sinav:"AYT", kisa:"Edebiyat",   soru:24, grup:"AYT Sosyal-1", alan:["ea","soz"], tur:"sozel"},
+  "AYT Tarih-1":     {sinav:"AYT", kisa:"Tarih-1",    soru:10, grup:"AYT Sosyal-1", alan:["ea","soz"], tur:"sozel"},
+  "AYT Coğrafya-1":  {sinav:"AYT", kisa:"Coğrafya-1", soru:6,  grup:"AYT Sosyal-1", alan:["ea","soz"], tur:"sozel"},
+  "AYT Tarih-2":     {sinav:"AYT", kisa:"Tarih-2",    soru:11, grup:"AYT Sosyal-2", alan:["soz"], tur:"sozel"},
+  "AYT Coğrafya-2":  {sinav:"AYT", kisa:"Coğrafya-2", soru:11, grup:"AYT Sosyal-2", alan:["soz"], tur:"sozel"},
+  "AYT Felsefe":     {sinav:"AYT", kisa:"Felsefe Grubu",soru:12,grup:"AYT Sosyal-2",alan:["soz"], tur:"sozel"},
+  "AYT Din":         {sinav:"AYT", kisa:"Din Kültürü",soru:6,  grup:"AYT Sosyal-2", alan:["soz"], tur:"sozel"}
+};
+const dersTuru = d => DERSLER[d]?.tur || "sayisal";
+const SINAV_BILGI = {TYT:{soru:120,sure:165}, AYT:{soru:160,sure:180}};
+/* Eski kayıtlar (sınav ayrımı yokken) yeni ders adlarına taşınır */
+const ESKI_DERS = {"Türkçe":"TYT Türkçe","Temel Matematik":"TYT Matematik","Geometri":"TYT Geometri",
+  "Tarih":"TYT Tarih","Coğrafya":"TYT Coğrafya","Felsefe":"TYT Felsefe","Din Kültürü":"TYT Din",
+  "Fizik":"TYT Fizik","Kimya":"TYT Kimya","Biyoloji":"TYT Biyoloji"};
+
+const KONULAR = {
+"TYT Türkçe":["Sözcükte Anlam","Deyim ve Atasözü","Cümlede Anlam","Cümle Yorumu","Paragrafta Anlam Bütünlüğü","Paragrafta Konu / Ana Düşünce","Paragrafta Yardımcı Düşünce","Paragrafta Yapı (akış, giriş-sonuç)","Anlatım Biçimleri","Düşünceyi Geliştirme Yolları","Ses Bilgisi","Yazım Kuralları","Noktalama İşaretleri","Sözcükte Yapı ve Ekler","İsim ve Zamir","Sıfat ve Zarf","Edat, Bağlaç, Ünlem","Fiiller ve Fiil Çatısı","Fiilimsi","Cümlenin Ögeleri","Cümle Türleri","Anlatım Bozukluğu"],
+"TYT Matematik":["Temel Kavramlar","Sayı Basamakları","Bölme ve Bölünebilme","EBOB - EKOK","Rasyonel Sayılar","Basit Eşitsizlikler","Mutlak Değer","Üslü Sayılar","Köklü Sayılar","Çarpanlara Ayırma","Oran - Orantı","Denklem Çözme","Sayı Problemleri","Kesir Problemleri","Yaş Problemleri","Hareket - Hız Problemleri","İşçi - Havuz Problemleri","Yüzde Problemleri","Kar - Zarar Problemleri","Karışım Problemleri","Grafik ve Tablo Problemleri","Yeni Nesil / Bağlam Temelli Problemler","Kümeler","Mantık","Fonksiyonlar","Polinomlar","2. Dereceden Denklemler","Permütasyon - Kombinasyon","Olasılık","Veri ve İstatistik","Algoritma ve Bilgi İşlemsel Düşünme"],
+"TYT Geometri":["Doğruda Açılar","Üçgende Açılar","Özel Üçgenler","Üçgende Alan","Üçgende Benzerlik","Açıortay - Kenarortay","Çokgenler","Paralelkenar ve Eşkenar Dörtgen","Dikdörtgen, Kare, Deltoid","Yamuk","Çember ve Daire","Analitik Geometri","Katı Cisimler"],
+"TYT Fizik":["Fizik Bilimine Giriş","Madde ve Özellikleri","Sıvıların Kaldırma Kuvveti","Basınç","Isı, Sıcaklık ve Genleşme","Hareket","Kuvvet ve Dinamik","İş, Güç ve Enerji","Elektrostatik","Elektrik Akımı ve Devreler","Mıknatıs ve Manyetik Alan","Dalgalar","Optik"],
+"TYT Kimya":["Kimya Bilimi","Atom ve Yapısı","Periyodik Sistem","Kimyasal Türler Arası Etkileşimler","Maddenin Halleri","Doğa ve Kimya","Kimyanın Temel Kanunları","Mol Kavramı","Kimyasal Tepkimeler","Asit, Baz ve Tuz","Karışımlar","Çözeltiler","Endüstride ve Canlılarda Enerji","Kimya Her Yerde"],
+"TYT Biyoloji":["Canlıların Ortak Özellikleri","Canlıların Temel Bileşenleri","Hücre ve Organeller","Hücre Zarından Madde Geçişi","Canlıların Sınıflandırılması","Mitoz ve Eşeysiz Üreme","Mayoz ve Eşeyli Üreme","Kalıtım","Ekosistem Ekolojisi","Madde Döngüleri","Bitki Biyolojisi","Sindirim ve Dolaşım","Solunum ve Boşaltım","Denetleyici ve Düzenleyici Sistemler","Sürdürülebilirlik ve Çevre"],
+"TYT Tarih":["Tarih ve Zaman","İnsanlığın İlk Dönemleri","Orta Çağ'da Dünya","İlk ve Orta Çağlarda Türk Dünyası","İslam Medeniyetinin Doğuşu","Türklerin İslamiyet'i Kabulü","Beylikten Devlete Osmanlı","Osmanlı Medeniyeti","Dünya Gücü Osmanlı","Değişen Dünya Dengeleri","Değişim Çağında Avrupa ve Osmanlı","Uluslararası İlişkilerde Denge","Devrimler Çağı","Sermaye ve Emek","Değişen Gündelik Hayat","I. Dünya Savaşı","Milli Mücadele","Atatürkçülük ve Türk İnkılabı"],
+"TYT Coğrafya":["Doğa ve İnsan","Dünya'nın Şekli ve Hareketleri","Coğrafi Konum","Harita Bilgisi","Atmosfer ve Sıcaklık","İklim Tipleri","Basınç ve Rüzgarlar","Nem, Yağış ve Buharlaşma","İç Kuvvetler","Dış Kuvvetler","Su, Toprak ve Bitkiler","Nüfus","Göç","Yerleşme","Türkiye'nin Yer Şekilleri","Ekonomik Faaliyetler","Bölgeler ve Ülkeler","Doğal Afetler ve Afet Yönetimi","Mekânsal Teknolojiler (CBS, GPS)","Çevre ve Toplum"],
+"TYT Felsefe":["Felsefenin Konusu","Bilgi Felsefesi","Varlık Felsefesi","Ahlak Felsefesi","Sanat Felsefesi","Din Felsefesi","Siyaset Felsefesi","Bilim Felsefesi","İlk Çağ Felsefesi","MS 2-15. Yüzyıl Felsefesi","15-17. Yüzyıl Felsefesi","18-19. Yüzyıl Felsefesi","20. Yüzyıl Felsefesi","Psikoloji","Sosyoloji","Mantık"],
+"TYT Din":["Bilgi ve İnanç","İslam ve İbadet","Ahlak ve Değerler","Din ve Hayat","Hz. Muhammed'in Hayatı","Vahiy ve Akıl","İslam Düşüncesinde Yorumlar","Din, Kültür ve Medeniyet","İslam ve Bilim","Anadolu'da İslam","Gençlik ve Değerler","Yaşayan Dinler"],
+
+"AYT Matematik":["Fonksiyonlar","Fonksiyonlarda Uygulamalar","Polinomlar","2. Dereceden Denklemler","2. Dereceden Eşitsizlikler","Parabol","Karmaşık Sayılar","Eşitsizlik Sistemleri","Trigonometri","Logaritma","Diziler","Limit ve Süreklilik","Türev","Türev Uygulamaları","İntegral","İntegral Uygulamaları","Permütasyon - Kombinasyon","Binom","Olasılık","Koşullu Olasılık","İstatistik"],
+"AYT Geometri":["Doğrunun Analitiği","Çemberin Analitiği","Çemberde Açı ve Uzunluk","Dörtgenler ve Çokgenler","Katı Cisimler (Prizma, Piramit)","Küre, Koni, Silindir","Dönüşüm Geometrisi","Vektörler","Uzay Geometri","Trigonometrinin Geometriye Uygulaması"],
+"AYT Fizik":["Vektörler","Kuvvet, Tork ve Denge","Kütle Merkezi","Basit Makineler","Doğrusal Hareket","Newton'un Hareket Yasaları","İş, Güç ve Enerji","İtme ve Momentum","Elektriksel Kuvvet ve Alan","Elektriksel Potansiyel","Paralel Levhalar ve Sığa","Manyetik Alan ve Manyetik Kuvvet","İndüksiyon","Alternatif Akım ve Transformatörler","Çembersel Hareket","Dönerek Öteleme","Kütle Çekim ve Kepler","Basit Harmonik Hareket","Dalga Mekaniği","Atom Fiziğine Giriş","Radyoaktivite","Özel Görelilik","Kuantum Fiziği","Fotoelektrik Olay","Modern Fiziğin Uygulamaları"],
+"AYT Kimya":["Modern Atom Teorisi","Periyodik Özellikler","Gazlar","Sıvı Çözeltiler ve Çözünürlük","Kimyasal Tepkimelerde Enerji","Tepkime Hızları","Kimyasal Denge","Sulu Çözelti Dengeleri (Asit-Baz)","Çözünürlük Dengesi","Kimya ve Elektrik (Elektrokimya)","Karbon Kimyasına Giriş","Organik Bileşikler","Organik Reaksiyonlar","Enerji Kaynakları ve Bilimsel Gelişmeler"],
+"AYT Biyoloji":["Sinir Sistemi","Endokrin Sistem","Duyu Organları","Destek ve Hareket Sistemi","Sindirim Sistemi","Dolaşım ve Bağışıklık Sistemi","Solunum Sistemi","Üriner Sistem","Üreme Sistemi ve Embriyonik Gelişim","Komünite Ekolojisi","Popülasyon Ekolojisi","Nükleik Asitler","Genden Proteine","Canlılarda Enerji Dönüşümleri","Fotosentez","Kemosentez","Hücresel Solunum","Bitki Biyolojisi","Bitkilerde Madde Taşınması","Canlılar ve Çevre"],
+"AYT Edebiyat":["Güzel Sanatlar ve Edebiyat","Şiir Bilgisi ve Ölçü","Söz Sanatları","Nazım Biçim ve Türleri","Edebi Akımlar","İslamiyet Öncesi Türk Edebiyatı","Geçiş Dönemi Eserleri","Halk Edebiyatı","Divan Edebiyatı","Tanzimat Edebiyatı","Servet-i Fünun","Fecr-i Ati","Milli Edebiyat","Cumhuriyet Dönemi Şiir","Cumhuriyet Dönemi Roman ve Hikaye","Cumhuriyet Dönemi Tiyatro","Edebiyat Dışı Metinler","Dünya Edebiyatı","Anonim Halk Edebiyatı","Yazar ve Eser Eşleştirme"],
+"AYT Tarih-1":["Tarih ve Zaman","İnsanlığın İlk Dönemleri","Orta Çağ'da Dünya","İlk ve Orta Çağlarda Türk Dünyası","İslam Medeniyetinin Doğuşu","Türklerin İslamiyet'i Kabulü","Yerleşme ve Devletleşme","Beylikten Devlete Osmanlı","Dünya Gücü Osmanlı","Sultan ve Osmanlı Merkez Teşkilatı","Klasik Çağda Osmanlı Toplum Düzeni","Değişen Dünya Dengeleri","Değişim Çağında Avrupa ve Osmanlı"],
+"AYT Coğrafya-1":["Ekosistem ve Madde Döngüsü","Biyoçeşitlilik","Nüfus Politikaları","Türkiye'de Nüfus ve Yerleşme","Şehirleşme ve Şehirler","Ekonomik Faaliyetler ve Doğal Kaynaklar","Türkiye Ekonomisi","Türkiye'nin İşlevsel Bölgeleri"],
+"AYT Tarih-2":["XIX. Yüzyılda Osmanlı","Uluslararası İlişkilerde Denge Stratejisi","Devrimler Çağında Değişen Devlet-Toplum İlişkileri","Sermaye ve Emek","XX. Yüzyıl Başlarında Osmanlı","I. Dünya Savaşı","Milli Mücadele","Atatürkçülük ve Türk İnkılabı","İki Savaş Arası Dönem","II. Dünya Savaşı","Soğuk Savaş Dönemi","Yumuşama Dönemi","Küreselleşen Dünya","Türkiye'de Demokratikleşme"],
+"AYT Coğrafya-2":["Bölgesel Kalkınma Projeleri","Ulaşım Sistemleri","Doğal Kaynaklar ve Enerji","Küresel Ticaret ve Turizm","Çevre Sorunları ve Yönetimi","Doğal Afetler","Jeopolitik Konum","Ülkeler Arası Etkileşim","Küresel ve Bölgesel Örgütler","Kültür Bölgeleri"],
+"AYT Felsefe":["Felsefenin Konusu ve Alanları","Bilgi Felsefesi","Varlık Felsefesi","Ahlak Felsefesi","Sanat Felsefesi","Din Felsefesi","Siyaset Felsefesi","Bilim Felsefesi","Felsefe Tarihi","Psikolojiye Giriş","Öğrenme ve Bellek","Ruh Sağlığı","Sosyolojiye Giriş","Toplumsal Yapı ve Değişme","Kültür ve Toplumsal Kurumlar","Mantığa Giriş","Klasik Mantık","Sembolik Mantık"],
+"AYT Din":["İnsan ve Din","İslam ve İbadetler","Ahlaki Tutum ve Davranışlar","Allah İnancı ve İnsan","Hz. Muhammed ve Örnekliği","Kur'an'a Göre Hz. Muhammed","Dünya ve Ahiret","Kur'an'da Bazı Kavramlar","İslam Düşüncesinde Yorumlar","Din ve Bilim","Dinler ve Evrensel Öğütleri","Anadolu'da İslam"]
+};
+
+const DURUMLAR = [
+  {k:"yanlis",ad:"Yanlış yaptım"},{k:"bos",ad:"Boş bıraktım"},{k:"sansli",ad:"Doğru ama emin değildim"}
+];
+/* w = "konu çalışmak bu hatayı ne kadar çözer" katsayısı */
+const HATALAR = [
+  {k:"konu",  ad:"Bilmiyordum",      uz:"Konuyu bilmiyordum",              w:1.00,renk:"var(--s1)",cozum:"Konu tekrarı + kamp videosu. En doğrudan kazanç burada."},
+  {k:"baglam",ad:"Senaryoyu çözemedim",uz:"Bağlamı / senaryoyu çözemedim", w:0.80,renk:"var(--s2)",cozum:"Bağlam temelli soru çöz. 2028 sınavının ana hattı bu; uzun metni matematiğe çevirme pratiği gerekir."},
+  {k:"yorum", ad:"Yorum hatası",     uz:"Yorum / çıkarım hatası",          w:0.75,renk:"var(--s3)",cozum:"Soru çözüm hacmi. Konu değil, okuma-anlama pratiği gerekir."},
+  {k:"tuzak", ad:"Tuzağa düştüm",    uz:"Çeldiriciye / tuzağa düştüm",     w:0.60,renk:"var(--s4)",cozum:"Yanlışlarını şık şık analiz et. ÖSYM'nin tuzak kalıplarını öğren."},
+  {k:"islem", ad:"İşlem hatası",     uz:"İşlem / hesap hatası",            w:0.40,renk:"var(--s5)",cozum:"Konuyu biliyorsun. Yavaşla, ara adımları yaz, sağlama yap."},
+  {k:"sure",  ad:"Süre yetmedi",     uz:"Süre yetmedi",                    w:0.30,renk:"var(--s6)",cozum:"Soru seçme stratejisi. 90 saniyeyi geçen soruyu işaretle, geç."},
+  {k:"dikkat",ad:"Dikkatsizlik",     uz:"Dikkatsizlik — soruyu yanlış okudum",w:0.20,renk:"var(--seq-mh)",cozum:"En ucuz net kaynağı. Soru kökünü iki kez oku, kritik kelimenin altını çiz."}
+];
+const HATA_MAP = Object.fromEntries(HATALAR.map(h=>[h.k,h]));
+
+/* 2028 Maarif Modeli: bağlam ve beceri temelli ölçme */
+const BECERILER = [
+  {k:"bilgi",  ad:"Bilgiyi hatırlama", ac:"Formülü, kuralı, tanımı bilmek"},
+  {k:"veri",   ad:"Veri okuma",        ac:"Grafik, tablo, şekil, metinden veri çekmek"},
+  {k:"muhakeme",ad:"Muhakeme",         ac:"Verilenden sonuca mantıkla gitmek"},
+  {k:"modelleme",ad:"Modelleme",       ac:"Gerçek hayat senaryosunu denkleme/kavrama çevirmek"},
+  {k:"islemB", ad:"İşlem yürütme",     ac:"Doğru kurulmuş çözümü hatasız bitirmek"},
+  {k:"okuma",  ad:"Eleştirel okuma",   ac:"Soru kökünü ve metni doğru anlamak"}
+];
+const BECERI_MAP = Object.fromEntries(BECERILER.map(b=>[b.k,b]));
+
+const GUVEN = [
+  {d:"Türkçe — dil bilgisi, yazım, noktalama",s:"yuksek",n:"Kural tabanlı. Model burada genelde isabetli."},
+  {d:"Tarih, Coğrafya, Felsefe, Din Kültürü",s:"yuksek",n:"Bilgi ve okuma odaklı. Tarih/sayı detaylarını yine de doğrula."},
+  {d:"Biyoloji, Kimya (kavramsal)",s:"yuksek",n:"Kavram anlatımı güçlü. Mol/stokiyometri hesaplarında dikkat."},
+  {d:"Temel Matematik (kısa işlemli)",s:"orta",n:"Genelde doğru ama ara basamakta kayabilir. Sağlamasını iste."},
+  {d:"Fizik (formüllü)",s:"orta",n:"Formülü doğru kurar, birim ve işaret hatası yapabilir."},
+  {d:"Türkçe — paragraf",s:"dusuk",n:"ÖSYM'nin 'en doğru' şıkkı ile modelin makul şıkkı ayrışır. Metinden alıntı iste."},
+  {d:"Geometri (şekilli sorular)",s:"dusuk",n:"Şekli tam göremez. En riskli alan. Cevabı mutlaka anahtardan ver."},
+  {d:"Grafik / tablo okumalı yeni nesil",s:"dusuk",n:"Görseldeki değerleri yanlış okuyabilir. Verileri metin olarak da yaz."}
+];
+
+/* Leitner aralıkları (gün) — 2 yıllık hazırlıkta unutmayı engeller */
+const ARALIK = [1,3,7,21,60,150];
+
+/* ==========================================================================
+   VERİTABANI — IndexedDB (fotoğraflar dahil, yüzlerce MB kapasite)
+   ========================================================================== */
+const DBAD="netdefteri", SUR=2;
+let idb=null;
+function dbAc(){
+  return new Promise((ok,hata)=>{
+    if(!("indexedDB" in window)) return hata(new Error("IndexedDB yok"));
+    const r=indexedDB.open(DBAD,SUR);
+    r.onupgradeneeded=e=>{
+      const d=e.target.result;
+      if(!d.objectStoreNames.contains("sorular")){
+        const s=d.createObjectStore("sorular",{keyPath:"id"});
+        s.createIndex("tarih","tarih"); s.createIndex("ders","ders"); s.createIndex("tekrar","sonrakiTekrar");
+      }
+      if(!d.objectStoreNames.contains("denemeler")) d.createObjectStore("denemeler",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("ayar")) d.createObjectStore("ayar",{keyPath:"k"});
+      if(!d.objectStoreNames.contains("yedek")) d.createObjectStore("yedek",{keyPath:"z"});
+    };
+    r.onsuccess=()=>{ idb=r.result; ok(idb); };
+    r.onerror=()=>hata(r.error);
+  });
+}
+function tx(store,mod="readonly"){ return idb.transaction(store,mod).objectStore(store); }
+function isteP(req){ return new Promise((ok,hata)=>{ req.onsuccess=()=>ok(req.result); req.onerror=()=>hata(req.error); }); }
+const dbHepsi = s=>isteP(tx(s).getAll());
+const dbKoy   = (s,v)=>isteP(tx(s,"readwrite").put(v));
+const dbSil   = (s,k)=>isteP(tx(s,"readwrite").delete(k));
+const dbBosalt= s=>isteP(tx(s,"readwrite").clear());
+
+/* Yedek depo: IndexedDB yoksa bellekte tut (uygulama yine çalışsın) */
+let YEDEK={sorular:[],denemeler:[],ayar:[]}, idbVar=true;
+
+let SORULAR=[], DENEMELER=[], AYAR={};
+
+async function veriYukle(){
+  try{
+    await dbAc();
+    SORULAR   = await dbHepsi("sorular");
+    DENEMELER = await dbHepsi("denemeler");
+    const a   = await dbHepsi("ayar");
+    AYAR = Object.fromEntries(a.map(x=>[x.k,x.v]));
+  }catch(e){
+    idbVar=false;
+    SORULAR=YEDEK.sorular; DENEMELER=YEDEK.denemeler; AYAR={};
+  }
+  await gocEt();
+  SORULAR.sort((a,b)=>(b.olusturma||0)-(a.olusturma||0));
+  DENEMELER.sort((a,b)=>String(a.tarih).localeCompare(String(b.tarih)));
+}
+/* Sınav ayrımı gelmeden önce kaydedilenleri yeni ders adlarına taşı */
+async function gocEt(){
+  let n=0;
+  for(const q of SORULAR){
+    if(!DERSLER[q.ders] && ESKI_DERS[q.ders]){ q.ders=ESKI_DERS[q.ders]; q.sinav="TYT"; n++;
+      if(idbVar) try{ await dbKoy("sorular",q); }catch(e){} }
+    else if(!q.sinav){ q.sinav=DERSLER[q.ders]?.sinav||"TYT"; }
+  }
+  for(const d of DENEMELER){
+    if(!d.sinav){
+      d.sinav="TYT";
+      if(d.dersler){ const y={};
+        for(const [k,v] of Object.entries(d.dersler)) y[ESKI_DERS[k]||k]=v;
+        d.dersler=y; }
+      if(idbVar) try{ await dbKoy("denemeler",d); }catch(e){}
+    }
+  }
+  if(n) console.info("göç:",n,"kayıt yeni ders adına taşındı");
+}
+async function soruKaydet(s){
+  const i=SORULAR.findIndex(x=>x.id===s.id);
+  if(i>=0) SORULAR[i]=s; else SORULAR.unshift(s);
+  if(idbVar){ try{ await dbKoy("sorular",s); }catch(e){ toast("Kaydedilemedi — depolama dolu olabilir"); } }
+}
+async function soruSil(id){
+  SORULAR=SORULAR.filter(x=>x.id!==id);
+  if(idbVar) try{ await dbSil("sorular",id); }catch(e){}
+}
+async function ayarKoy(k,v){ AYAR[k]=v; if(idbVar) try{ await dbKoy("ayar",{k,v}); }catch(e){} }
+
+/* ==========================================================================
+   OTONOM YEDEK
+   İki katman:
+   A) DOSYA YEDEĞİ — telefonda bir dosya seçersin, her yedek AYNI dosyanın
+      üzerine yazılır. Yedekler kümülatif olduğu için yenisi eskisini
+      zaten kapsar; tek dosya tutulduğundan eski yedek kendiliğinden gider.
+      Fotoğraflar dahil her şey burada.
+   B) CİHAZ İÇİ ANLIK GÖRÜNTÜ — son 3 tanesi uygulamanın içinde durur,
+      dördüncüsü gelince en eskisi otomatik silinir. Kaza eseri silmeye karşı
+      anında geri alma sağlar. Yer kaplamasın diye fotoğrafsızdır.
+   ========================================================================== */
+const ANLIK_ADET=3, YEDEK_ESIK=5, YEDEK_SAAT=12;
+let yedekMesgul=false, izinBekliyor=false;
+
+async function paketYap({fotograflar=true}={}){
+  const sr=[];
+  for(const s of SORULAR){
+    const o={...s}; delete o.foto;
+    if(fotograflar && s.foto) o.fotoB64=await blobB64(s.foto);
+    sr.push(o);
+  }
+  return JSON.stringify({v:2,tarih:new Date().toISOString(),fotograflar,
+    sorular:sr,denemeler:DENEMELER},null,fotograflar?0:1);
+}
+
+/* --- A) dosya yedeği --- */
+const fsaVar = ()=>typeof window!=="undefined" && !!window.showSaveFilePicker;
+async function dosyaYedegiKur(){
+  if(!fsaVar()){ toast("Bu tarayıcı otomatik dosya yedeğini desteklemiyor"); return false; }
+  try{
+    const h=await window.showSaveFilePicker({
+      suggestedName:"net-defteri-yedek.json",
+      types:[{description:"Net Defteri yedeği",accept:{"application/json":[".json"]}}]
+    });
+    await ayarKoy("dosyaKur",true);
+    if(idbVar) await dbKoy("ayar",{k:"dosyaTut",v:h});
+    AYAR.dosyaTut=h;
+    await yedekCalistir("kurulum",true);
+    toast("Otomatik yedek kuruldu ✓"); ciz(); return true;
+  }catch(e){
+    if(e?.name!=="AbortError") toast("Dosya seçilemedi: "+(e.message||e));
+    return false;
+  }
+}
+async function dosyaIzni(iste){
+  const h=AYAR.dosyaTut; if(!h?.queryPermission) return "yok";
+  try{
+    let d=await h.queryPermission({mode:"readwrite"});
+    if(d==="granted") return "granted";
+    if(iste){ d=await h.requestPermission({mode:"readwrite"}); return d; }
+    return d;
+  }catch(e){ return "hata"; }
+}
+async function dosyayaYaz(metin){
+  const h=AYAR.dosyaTut; if(!h) return false;
+  if(await dosyaIzni(false)!=="granted"){ izinBekliyor=true; return false; }
+  try{
+    const w=await h.createWritable();      // aynı dosyanın üzerine yazar
+    await w.write(metin); await w.close();
+    return true;
+  }catch(e){ return false; }
+}
+
+/* --- B) cihaz içi anlık görüntü, eskisi otomatik silinir --- */
+async function anlikKaydet(metin){
+  if(!idbVar) return false;
+  try{
+    await dbKoy("yedek",{z:Date.now(),boyut:metin.length,adet:SORULAR.length,veri:metin});
+    const hepsi=(await dbHepsi("yedek")).sort((a,b)=>b.z-a.z);
+    for(const eski of hepsi.slice(ANLIK_ADET)) await dbSil("yedek",eski.z);   // en eskiyi sil
+    return true;
+  }catch(e){ return false; }
+}
+const anlikListe = async()=>idbVar?((await dbHepsi("yedek")).sort((a,b)=>b.z-a.z)):[];
+
+/* --- tetikleme --- */
+function yedekGerekli(){
+  if(!SORULAR.length) return false;
+  const fark=SORULAR.length-(AYAR.sonYedekAdet||0);
+  if(fark>=YEDEK_ESIK) return true;
+  if(fark>0 && AYAR.sonYedek && (Date.now()-new Date(AYAR.sonYedek).getTime())/36e5>=YEDEK_SAAT) return true;
+  if(fark>0 && !AYAR.sonYedek) return true;
+  return false;
+}
+async function yedekCalistir(sebep,zorla=false){
+  if(yedekMesgul) return; if(!zorla && !yedekGerekli()) return;
+  yedekMesgul=true;
+  try{
+    await anlikKaydet(await paketYap({fotograflar:false}));
+    let dosya=false;
+    if(AYAR.dosyaTut) dosya=await dosyayaYaz(await paketYap({fotograflar:true}));
+    await ayarKoy("sonYedek",new Date().toISOString());
+    await ayarKoy("sonYedekAdet",SORULAR.length);
+    await ayarKoy("sonYedekDosya",dosya);
+    if(sebog(sebep)) toast(dosya?"Yedeklendi ✓":"Cihaz içine yedeklendi");
+  }catch(e){}
+  finally{ yedekMesgul=false; yedekRozet(); }
+}
+const sebog = s=>s==="elle"||s==="kurulum";
+function yedekDurum(){
+  const bekleyen=SORULAR.length-(AYAR.sonYedekAdet||0);
+  const saat=AYAR.sonYedek?(Date.now()-new Date(AYAR.sonYedek).getTime())/36e5:null;
+  return {bekleyen:Math.max(0,bekleyen), saat, dosya:!!AYAR.dosyaTut,
+    dosyaOk:AYAR.sonYedekDosya===true, sonYedek:AYAR.sonYedek,
+    riskli: bekleyen>=10 || (saat!==null&&saat>72&&bekleyen>0) || (!AYAR.sonYedek&&SORULAR.length>3)};
+}
+function yedekRozet(){
+  const d=yedekDurum(), b=$("#kurBtn"); if(!b) return;
+  b.style.color = d.riskli ? "var(--crit-ink)" : (d.bekleyen?"var(--warn-ink)":"var(--ink-2)");
+  b.style.borderColor = d.riskli ? "var(--crit)" : "var(--line)";
+}
+/* İlk dokunuşta izni tazele: tarayıcı sessiz yazmaya izin vermiyorsa
+   kullanıcının zaten yapacağı bir dokunuşa iliştiriyoruz. */
+function izinKancasi(){
+  const f=async()=>{
+    if(!izinBekliyor||!AYAR.dosyaTut) return;
+    izinBekliyor=false;
+    if(await dosyaIzni(true)==="granted") yedekCalistir("otomatik",true);
+  };
+  document.addEventListener("pointerdown",f,{capture:true});
+}
+
+/* ==========================================================================
+   YARDIMCILAR
+   ========================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n2=v=>Number(v).toFixed(2).replace(".",",");
+const bugun=()=>new Date().toISOString().slice(0,10);
+const gunEkle=(iso,g)=>{ const d=new Date(iso+"T12:00:00"); d.setDate(d.getDate()+g); return d.toISOString().slice(0,10); };
+const trTarih=s=>{ if(!s) return "—"; const p=String(s).split("-"); return p.length===3?`${p[2]}.${p[1]}.${p[0]}`:s; };
+const trKucuk=s=>String(s||"").toLocaleLowerCase("tr-TR");
+const net=(d,y)=>d-y/4;
+const netKaybi=d=>d==="yanlis"?1.25:d==="bos"?1.00:0.35;
+const dersAgirlik=d=>1+(DERSLER[d]?.soru??5)/40;
+const aktifAlan=()=>AYAR.alan||"say";
+function dersListesi(sinav){
+  return Object.entries(DERSLER)
+    .filter(([k,o])=>(!sinav||o.sinav===sinav)&&o.alan.includes(aktifAlan()))
+    .map(([k])=>k);
+}
+const dersKisa=k=>DERSLER[k]?.kisa||k;
+const sinavToplamSoru=sinav=>dersListesi(sinav).reduce((a,k)=>a+DERSLER[k].soru,0);
+let toastZ=null;
+function toast(m,ms=2200){ const t=$("#toast"); t.textContent=m; t.classList.add("on");
+  clearTimeout(toastZ); toastZ=setTimeout(()=>t.classList.remove("on"),ms); }
+function gunFark(a,b){ return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5); }
+
+/* ==========================================================================
+   GEZİNME
+   ========================================================================== */
+const SEKME=[
+  {k:"bugun", ad:"Bugün",  ikon:'<path d="M3 12h4l3 8 4-16 3 8h4"/>'},
+  {k:"ekle",  ad:"Ekle",   ikon:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'},
+  {k:"analiz",ad:"Analiz", ikon:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+  {k:"arsiv", ad:"Arşiv",  ikon:'<path d="M3 7h18v13H3zM3 3h18v4H3zM10 12h4"/>'},
+  {k:"ai",    ad:"Sor",    ikon:'<path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.2 2.4c-.7.2-1.2.9-1.2 1.6v.5"/><path d="M11.5 17h.01"/>'},
+  {k:"ayar",  ad:"Ayar",   ikon:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H7a1.6 1.6 0 0 0 1-1.5V1a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V7a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>'}
+];
+function navKur(){
+  $("#nav").innerHTML = SEKME.map((s,i)=>
+    `<button role="tab" aria-selected="${i===0}" data-p="${s.k}" aria-label="${s.ad}">
+      <span class="pill"><svg viewBox="0 0 24 24">${s.ikon}</svg><span class="badge" id="bdg-${s.k}" style="display:none"></span></span>
+      <span class="lab">${s.ad}</span></button>`).join("");
+  $$("#nav button").forEach(b=>b.onclick=()=>git(b.dataset.p));
+}
+function git(k){
+  $$("#nav button").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.p===k)));
+  $$(".panel").forEach(p=>p.classList.remove("on"));
+  $("#p-"+k).classList.add("on");
+  $("#baslik").textContent = {bugun:"Net Defteri",ekle:"Yeni kayıt",analiz:"Analiz",arsiv:"Arşiv",ai:"Yapay zekaya sor",ayar:"Ayarlar"}[k];
+  window.scrollTo({top:0});
+  if(k==="ai") aiSecimDoldur();
+}
+
+/* ==========================================================================
+   FOTOĞRAF — küçült, sıkıştır, blob olarak sakla
+   ========================================================================== */
+let seciliFoto=null;
+function resmiKucult(file, maxKenar=1400, kalite=0.75){
+  return new Promise((ok,hata)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const im=new Image();
+      im.onload=()=>{
+        let {width:w,height:h}=im;
+        const o=Math.min(1,maxKenar/Math.max(w,h));
+        w=Math.round(w*o); h=Math.round(h*o);
+        const c=document.createElement("canvas"); c.width=w; c.height=h;
+        c.getContext("2d").drawImage(im,0,0,w,h);
+        c.toBlob(b=>b?ok(b):hata(new Error("sıkıştırılamadı")),"image/jpeg",kalite);
+      };
+      im.onerror=()=>hata(new Error("resim okunamadı"));
+      im.src=fr.result;
+    };
+    fr.onerror=()=>hata(fr.error);
+    fr.readAsDataURL(file);
+  });
+}
+function blobUrl(b){ try{ return URL.createObjectURL(b); }catch(e){ return ""; } }
+function blobB64(b){
+  return new Promise(ok=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result).split(",")[1]); fr.readAsDataURL(b); });
+}
+function fotoAlanCiz(){
+  const el=$("#fotoAlan");
+  if(!seciliFoto){
+    el.innerHTML=`<div class="foto-al" id="fotoTetik">📷 &nbsp;Fotoğraf çek veya seç<br><span style="font-size:11.5px">soru + varsa çözümün</span></div>`;
+    $("#fotoTetik").onclick=()=>$("#fotoInput").click();
+  }else{
+    const u=blobUrl(seciliFoto);
+    el.innerHTML=`<div class="foto-on"><img src="${u}" alt="Soru fotoğrafı"><button class="foto-sil" id="fotoSil" aria-label="Fotoğrafı kaldır">×</button></div>
+      <p class="hint" style="margin:8px 0 0">${(seciliFoto.size/1024).toFixed(0)} KB · cihazında saklanacak</p>`;
+    $("#fotoSil").onclick=()=>{ seciliFoto=null; $("#fotoInput").value=""; fotoAlanCiz(); };
+    el.querySelector("img").onclick=()=>buyut(u);
+  }
+}
+function buyut(url){ $("#modalImg").src=url; $("#modal").classList.add("on"); }
+$("#modalX").onclick=()=>modalKapat();
+$("#modal").onclick=e=>{ if(e.target.id==="modal") modalKapat(); };
+
+/* ==========================================================================
+   FORM
+   ========================================================================== */
+function cipsKur(hedef, liste, coklu=false, secili=null){
+  const el=$(hedef);
+  el.innerHTML=liste.map(o=>`<button type="button" class="chip" data-v="${o.k}" aria-pressed="${o.k===secili}" title="${esc(o.ac||o.uz||o.ad)}">${esc(o.ad)}</button>`).join("");
+  el.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+    if(!coklu) el.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+    c.setAttribute("aria-pressed", coklu ? String(c.getAttribute("aria-pressed")!=="true") : "true");
+  });
+}
+const cipsOku=h=>$(h).querySelector('.chip[aria-pressed="true"]')?.dataset.v || null;
+
+function dersSecKur(){
+  dersSecDoldur();
+  $("#f_ders").onchange=()=>{ ayarKoy("sonSinav",DERSLER[$("#f_ders").value]?.sinav||"TYT"); konuDoldur(); gecmisGoster(); };
+  $("#f_konu").onchange=gecmisGoster;
+}
+/* Sınav artık ayrı bir soru değil — TYT ve AYT dersleri tek listede, gruplu.
+   Hangi sınavdan olduğu seçilen dersten (DERSLER[d].sinav) otomatik anlaşılır. */
+function dersSecDoldur(sec=null){
+  const tyt=dersListesi("TYT"), ayt=dersListesi("AYT");
+  $("#f_ders").innerHTML=
+    `<optgroup label="TYT">${tyt.map(d=>`<option value="${esc(d)}">${esc(dersKisa(d))}</option>`).join("")}</optgroup>`+
+    (ayt.length?`<optgroup label="AYT — ${esc(ALANLAR[aktifAlan()])}">${ayt.map(d=>`<option value="${esc(d)}">${esc(dersKisa(d))}</option>`).join("")}</optgroup>`:"");
+  if(sec) $("#f_ders").value=sec;
+  konuDoldur();
+}
+function konuDoldur(){
+  const d=$("#f_ders").value;
+  $("#f_konu").innerHTML=(KONULAR[d]||[]).map(k=>`<option>${esc(k)}</option>`).join("")||`<option value="">—</option>`;
+}
+/* "Bu konuda geçmişim" — hafızanın somut faydası */
+function gecmisGoster(){
+  const d=$("#f_ders").value, k=$("#f_konu").value;
+  const ge=SORULAR.filter(s=>s.ders===d&&s.konu===k);
+  const el=$("#gecmisUyari");
+  if(!ge.length){ el.innerHTML=""; return; }
+  const son=ge[0];
+  const fark=gunFark(son.tarih,bugun());
+  el.innerHTML=`<div class="note bad" style="margin-bottom:0"><b>Bu konuyu daha önce ${ge.length} kez kaçırdın.</b>
+    En sonuncusu ${fark<=0?"bugün":fark+" gün önce"} (${esc(son.kaynak)}).
+    ${son.not?`<br>O zaman şunu yazmışsın: “${esc(son.not)}”`:""}</div>`;
+}
+
+function durumKur(){
+  cipsKur("#f_durum",DURUMLAR,false,"yanlis");
+  cipsKur("#f_hata",HATALAR,false,null);
+  cipsKur("#f_beceri",BECERILER,false,null);
+}
+
+async function soruEkle(){
+  const kaynak=$("#f_kaynak").value.trim();
+  const hata=cipsOku("#f_hata");
+  if(!kaynak){ toast("Kaynak adı gerekli"); $("#f_kaynak").focus(); return; }
+  if(!hata){ toast("Neden kaçırdığını seç — sistemin can damarı bu"); return; }
+  const tarih=$("#f_tarih").value||bugun();
+  const s={
+    id:(crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())),
+    olusturma:Date.now(), tarih, kaynak, no:$("#f_no").value.trim(),
+    sinav:DERSLER[$("#f_ders").value]?.sinav||"TYT",
+    ders:$("#f_ders").value, konu:$("#f_konu").value,
+    durum:cipsOku("#f_durum")||"yanlis", hata, beceri:cipsOku("#f_beceri"),
+    zor:$("#f_zor").value, benim:$("#f_benim").value, dogru:$("#f_dogru").value,
+    not:$("#f_not").value.trim(), foto:seciliFoto||null,
+    kutu:1, sonrakiTekrar:gunEkle(tarih,1), tekrarGecmisi:[], aiCevap:null
+  };
+  await soruKaydet(s);
+  seciliFoto=null; $("#fotoInput").value=""; fotoAlanCiz();
+  $("#f_no").value=""; $("#f_not").value=""; $("#f_benim").value=""; $("#f_dogru").value="";
+  cipsKur("#f_hata",HATALAR,false,null); cipsKur("#f_beceri",BECERILER,false,null);
+  titre(12);
+  toast("Kaydedildi · yarın tekrar listende olacak");
+  ciz(); gecmisGoster();
+  yedekCalistir("otomatik");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function titre(ms){ try{ navigator.vibrate?.(ms); }catch(e){} }
+
+/* ---------------- Deneme ---------------- */
+function denemeGirisiKur(){
+  const sv=cipsOku("#d_sinav")||AYAR.sonSinav||"TYT";
+  const l=dersListesi(sv);
+  $("#denemeGirisi").innerHTML=
+    `<div class="note" style="margin-top:0">${sv} · ${ALANLAR[aktifAlan()]} alanı · toplam ${sinavToplamSoru(sv)} soru</div>
+     <div class="row r3" style="grid-template-columns:1.5fr 1fr 1fr;margin-bottom:4px">
+      <div></div><label style="margin:0">Doğru</label><label style="margin:0">Yanlış</label></div>`+
+    l.map(d=>`
+    <div class="row r3" style="align-items:center;grid-template-columns:1.5fr 1fr 1fr;margin-bottom:8px">
+      <div style="font-size:13.5px;line-height:1.25">${esc(dersKisa(d))}<div style="font-size:11.5px;color:var(--ink-3)">${DERSLER[d].soru} soru</div></div>
+      <input class="dn-d" data-ders="${esc(d)}" inputmode="numeric" placeholder="0" aria-label="${esc(d)} doğru">
+      <input class="dn-y" data-ders="${esc(d)}" inputmode="numeric" placeholder="0" aria-label="${esc(d)} yanlış">
+    </div>`).join("");
+  $$(".dn-d,.dn-y").forEach(i=>i.oninput=denemeCanli);
+  denemeCanli();
+}
+function denemeOku(){
+  const r={};
+  $$(".dn-d").forEach(i=>{
+    const d=i.dataset.ders;
+    const dg=Math.max(0,+(i.value||0));
+    const yn=Math.max(0,+($(`.dn-y[data-ders="${CSS.escape(d)}"]`)?.value||0));
+    r[d]={d:dg,y:yn,bos:Math.max(0,DERSLER[d].soru-dg-yn)};
+  });
+  return r;
+}
+function denemeCanli(){
+  const r=denemeOku(); let tn=0,asim=false; const g={};
+  Object.entries(r).forEach(([d,v])=>{
+    if(v.d+v.y>DERSLER[d].soru) asim=true;
+    const nn=net(v.d,v.y); tn+=nn; g[DERSLER[d].grup]=(g[DERSLER[d].grup]||0)+nn;
+  });
+  const sv=cipsOku("#d_sinav")||AYAR.sonSinav||"TYT";
+  $("#denemeCanli").innerHTML = asim
+    ? `<b style="color:var(--crit-ink)">Bir derste doğru+yanlış toplamı soru sayısını aşıyor.</b>`
+    : `<b>Toplam net: ${n2(tn)}</b><br><span style="font-size:12.5px">${Object.entries(g).map(([a,v])=>`${a} ${n2(v)}`).join(" · ")||"—"}</span>
+       ${sv==="TYT"?`<br><span style="font-size:11.5px;color:var(--ink-3)">Kaba ham puan ≈ ${Math.round(100+tn*3.33)} (yıla ve OBP'ye göre değişir)</span>`:""}`;
+}
+async function denemeEkle(){
+  const ad=$("#d_ad").value.trim();
+  if(!ad){ toast("Deneme adı gerekli"); return; }
+  const ham=denemeOku();
+  const r={}; Object.entries(ham).forEach(([k,v])=>{ if(v.d||v.y) r[k]=v; });
+  if(!Object.keys(r).length){ toast("En az bir derse sonuç gir"); return; }
+  const tn=Object.values(r).reduce((a,v)=>a+net(v.d,v.y),0);
+  const sv=cipsOku("#d_sinav")||AYAR.sonSinav||"TYT";
+  const o={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),ad,sinav:sv,
+    tarih:$("#d_tarih").value||bugun(),dersler:r,toplamNet:tn,sure:+($("#d_sure").value||0)||null};
+  DENEMELER.push(o); DENEMELER.sort((a,b)=>a.tarih.localeCompare(b.tarih));
+  if(idbVar) try{ await dbKoy("denemeler",o); }catch(e){}
+  $("#d_ad").value=""; $("#d_sure").value=""; $$(".dn-d,.dn-y").forEach(i=>i.value="");
+  denemeCanli(); titre(12); toast("Deneme kaydedildi"); ciz(); yedekCalistir("otomatik");
+}
+
+/* ==========================================================================
+   ANALİZ
+   ========================================================================== */
+function konuAnaliz(filtre=null){
+  const m=new Map();
+  (filtre?SORULAR.filter(filtre):SORULAR).forEach(s=>{
+    const a=s.ders+"||"+s.konu;
+    if(!m.has(a)) m.set(a,{ders:s.ders,konu:s.konu,yanlis:0,bos:0,sansli:0,kayip:0,skor:0,hatalar:{},notlar:[],sonTarih:s.tarih,adet:0});
+    const o=m.get(a); o.adet++;
+    o[s.durum]=(o[s.durum]||0)+1;
+    const nk=netKaybi(s.durum);
+    o.kayip+=nk; o.skor+=nk*(HATA_MAP[s.hata]?.w??0.5)*dersAgirlik(s.ders);
+    o.hatalar[s.hata]=(o.hatalar[s.hata]||0)+1;
+    if(s.not) o.notlar.push(s.not);
+    if(s.tarih>o.sonTarih) o.sonTarih=s.tarih;
+  });
+  return [...m.values()].sort((a,b)=>b.skor-a.skor);
+}
+function hataAnaliz(){
+  const m=Object.fromEntries(HATALAR.map(h=>[h.k,{...h,adet:0,kayip:0}]));
+  SORULAR.forEach(s=>{ if(m[s.hata]){ m[s.hata].adet++; m[s.hata].kayip+=netKaybi(s.durum); } });
+  return Object.values(m).sort((a,b)=>b.kayip-a.kayip);
+}
+function beceriAnaliz(){
+  const m=Object.fromEntries(BECERILER.map(b=>[b.k,{...b,adet:0,kayip:0}]));
+  SORULAR.forEach(s=>{ if(s.beceri&&m[s.beceri]){ m[s.beceri].adet++; m[s.beceri].kayip+=netKaybi(s.durum); } });
+  return Object.values(m).filter(b=>b.adet>0).sort((a,b)=>b.kayip-a.kayip);
+}
+const tekrarBekleyen = ()=>SORULAR.filter(s=>s.sonrakiTekrar && s.sonrakiTekrar<=bugun())
+  .sort((a,b)=>String(a.sonrakiTekrar).localeCompare(String(b.sonrakiTekrar)));
+
+async function tekrarSonuc(id,basarili){
+  const s=SORULAR.find(x=>x.id===id); if(!s) return;
+  s.tekrarGecmisi=s.tekrarGecmisi||[];
+  s.tekrarGecmisi.push({t:bugun(),ok:basarili});
+  s.kutu = basarili ? Math.min(ARALIK.length,(s.kutu||1)+1) : 1;
+  s.sonrakiTekrar = gunEkle(bugun(), ARALIK[s.kutu-1]);
+  await soruKaydet(s);
+  titre(basarili?10:20);
+  toast(basarili ? `Güzel — ${ARALIK[s.kutu-1]} gün sonra tekrar çıkacak` : "Tamam, yarın yine karşına çıkacak");
+  ciz();
+}
+
+/* ==========================================================================
+   GRAFİKLER
+   ========================================================================== */
+/* Etiketleri SABİT KARAKTER SAYISINA göre değil, tarayıcının GERÇEKTEN
+   ÖLÇTÜĞÜ piksel genişliğine göre kısaltıyoruz. Türkçe karakterler (ç,ö,ş,ğ)
+   ve orta-kalın font karakterden karaktere farklı genişlikte olduğu için
+   sabit bir tahmin (ör. "6px/karakter") uzun sözcüklerde kutunun sol
+   sınırını aşıp SVG tuvalinin dışında görünmez biçimde kırpılmaya yol
+   açıyordu — özellikle "Senaryoyu çözemedim" gibi etiketlerde. */
+let _olcCanvas=null;
+function metinGenislik(t,font){
+  if(!_olcCanvas) _olcCanvas=document.createElement("canvas");
+  const x=_olcCanvas.getContext("2d"); x.font=font;
+  return x.measureText(t).width;
+}
+function kirpPiksel(t,budget,font){
+  if(metinGenislik(t,font)<=budget) return t;
+  let lo=1,hi=t.length,best=1;
+  while(lo<=hi){ const mid=(lo+hi)>>1, aday=t.slice(0,mid)+"…";
+    if(metinGenislik(aday,font)<=budget){ best=mid; lo=mid+1; } else hi=mid-1; }
+  return t.slice(0,Math.max(1,best))+"…";
+}
+function yatayBar(veri,opt={}){
+  if(!veri.length) return `<div class="empty">Henüz veri yok.</div>`;
+  const d0=[...veri].sort((a,b)=>b.deger-a.deger);
+  const dar=window.innerWidth<560;
+  const barH=dar?19:22, gap=dar?11:12, padT=6,padB=6;
+  const catFont=`${dar?12:12.5}px system-ui,-apple-system,Roboto,"Segoe UI",sans-serif`;
+  const labFont=`600 ${dar?11.5:12}px system-ui,-apple-system,Roboto,"Segoe UI",sans-serif`;
+  const fmt=opt.fmt||(v=>n2(v));
+  /* sağ pay: en uzun değer etiketinin gerçek ölçülen genişliği + boşluk */
+  const degerMetni=d=>fmt(d.deger)+(d.alt?" "+d.alt:"");
+  const enUzDeger=Math.max(...d0.map(d=>metinGenislik(degerMetni(d),labFont)));
+  const padR=Math.ceil(enUzDeger)+18;
+  /* sol pay: opt.padL verilmişse ona uy (kısaltma o payda garanti sığar);
+     verilmemişse en uzun etiketin gerçek genişliğine göre otomatik hesapla. */
+  const padL=opt.padL||Math.min(dar?200:320,Math.ceil(Math.max(...d0.map(d=>metinGenislik(d.ad,catFont))))+24);
+  const W=dar?360:780, H=padT+padB+d0.length*(barH+gap)-gap;
+  const mx=Math.max(...d0.map(d=>d.deger),.001), plotW=W-padL-padR;
+  const budget=Math.max(30,padL-14);
+  const seq=r=>r>.75?"var(--seq-hi)":r>.5?"var(--seq-mh)":r>.25?"var(--seq-ml)":"var(--seq-lo)";
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||"grafik")}" width="${W}">`;
+  d0.forEach((d,i)=>{
+    const y=padT+i*(barH+gap), o=d.deger/mx, w=Math.max(3,o*plotW);
+    const ad=kirpPiksel(d.ad,budget,catFont);
+    s+=`<text class="catname" x="${padL-8}" y="${y+barH/2+4}" text-anchor="end">${esc(ad)}<title>${esc(d.ad)}</title></text>`;
+    s+=`<path d="M${padL},${y} h${w-4} a4,4 0 0 1 4,4 v${barH-8} a4,4 0 0 1 -4,4 h${-(w-4)} z" fill="${d.renk||seq(o)}"><title>${esc(d.ad)}: ${fmt(d.deger)}</title></path>`;
+    s+=`<text class="barlab" x="${padL+w+8}" y="${y+barH/2+4}">${fmt(d.deger)}${d.alt?` <tspan fill="var(--ink-3)">${esc(d.alt)}</tspan>`:""}</text>`;
+  });
+  return `<div class="chart">${s}</svg></div>`;
+}
+function cizgi(nk,opt={}){
+  if(nk.length<2) return `<div class="empty">Grafik için en az 2 deneme gerekli. Şu an ${nk.length} kayıt var.</div>`;
+  const dar=window.innerWidth<560;
+  const W=dar?360:760,H=dar?210:260,padL=dar?34:44,padR=dar?38:54,padT=22,padB=40;
+  const ys=nk.map(p=>p.y); let mn=Math.min(...ys),mx=Math.max(...ys);
+  const p=Math.max(2,(mx-mn)*.25); mn=Math.max(0,Math.floor(mn-p)); mx=Math.ceil(mx+p);
+  if(mx===mn) mx=mn+10;
+  const px=i=>padL+i*(W-padL-padR)/(nk.length-1), py=v=>padT+(1-(v-mn)/(mx-mn))*(H-padT-padB);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||"net gelişimi")}" width="${W}">`;
+  for(let t=0;t<=4;t++){ const v=mn+(mx-mn)*t/4,y=py(v);
+    s+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--grid)" stroke-width="1"/>`;
+    s+=`<text class="axlab" x="${padL-7}" y="${y+4}" text-anchor="end">${Math.round(v)}</text>`; }
+  s+=`<path d="${nk.map((q,i)=>`${i?"L":"M"}${px(i)},${py(q.y)}`).join(" ")}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const son=nk.length-1, enB=ys.indexOf(Math.max(...ys));
+  nk.forEach((q,i)=>{
+    s+=`<circle cx="${px(i)}" cy="${py(q.y)}" r="4.5" fill="var(--s1)" stroke="var(--card)" stroke-width="2"><title>${esc(q.x)}: ${n2(q.y)} net</title></circle>`;
+    if(i===0||i===son||i===enB){ const a=i===0?"start":i===son?"end":"middle";
+      s+=`<text class="barlab" x="${px(i)+(i===0?-2:i===son?2:0)}" y="${py(q.y)-13}" text-anchor="${a}">${n2(q.y)}</text>`; }
+    if(nk.length<=6||i===0||i===son){ const a=i===0?"start":i===son?"end":"middle";
+      const e=q.x.length>(dar?9:13)?q.x.slice(0,(dar?8:12))+"…":q.x;
+      s+=`<text class="axlab" x="${px(i)}" y="${H-padB+18}" text-anchor="${a}">${esc(e)}</text>`; }
+  });
+  return `<div class="chart">${s}</svg></div>`;
+}
+
+/* ==========================================================================
+   ÇİZİM
+   ========================================================================== */
+function cizGuvenSkor(){
+  /* Tek satırlık, sade bir gösterge — uzun rapor yok. Sözel derslerdeki güvenlik kapısı zaten
+     ayrı çalışıyor (bkz. aiSor), burası sadece meraklısı için kısa bir özet. */
+  const el=$("#guvenSkor"); if(!el) return;
+  const c=capraStat();
+  if(!c.toplam){ el.innerHTML=`<div style="margin-bottom:12px"><span class="tag">﹖ çapraz kontrol henüz veri toplamadı</span></div>`; return; }
+  el.innerHTML=`<div style="margin-bottom:12px"><span class="tag ${c.oran>=75?"ok":"bad"}">model isabeti: %${c.oran} · ${c.toplam} soru</span></div>`;
+}
+function ciz(){ cizBugun(); cizAnaliz(); cizArsiv(); cizAyar(); cizGuven(); cizGuvenSkor(); rozetler(); yedekRozet();
+  $("#kaynaklar").innerHTML=[...new Set(SORULAR.map(s=>s.kaynak))].map(k=>`<option value="${esc(k)}">`).join(""); }
+
+function rozetler(){
+  const n=tekrarBekleyen().length, b=$("#bdg-bugun");
+  if(b){ b.style.display=n?"grid":"none"; b.textContent=n>99?"99+":n; }
+}
+
+function soruKarti(s,opt={}){
+  const h=HATA_MAP[s.hata], bc=BECERI_MAP[s.beceri];
+  const u=s.foto?blobUrl(s.foto):null;
+  const dur=s.durum==="yanlis"?`<span style="color:var(--crit)">Yanlış</span>`:s.durum==="bos"?`<span style="color:var(--ink-3)">Boş</span>`:`<span style="color:var(--warn)">Şanslı</span>`;
+  return `<div class="qc" data-id="${s.id}">
+    <div class="top">
+      ${u?`<img class="thumb" src="${u}" data-buyut="${u}" alt="soru">`:""}
+      <div class="meta">
+        <div class="konu">${esc(s.konu)}</div>
+        <div class="alt">${esc(s.ders)} · ${esc(s.kaynak)}${s.no?" #"+esc(s.no):""} · ${trTarih(s.tarih)}</div>
+        <div class="alt" style="margin-top:5px">${dur}${h?` · ${esc(h.uz)}`:""}${bc?` · <span class="tag">${esc(bc.ad)}</span>`:""}
+          ${s.benim||s.dogru?` · ${esc(s.benim||"—")} → <b>${esc(s.dogru||"—")}</b>`:""}</div>
+      </div>
+    </div>
+    ${(!opt.tekrar&&s.not)?`<div class="not">${esc(s.not)}</div>`:""}
+    ${(!opt.tekrar&&s.capraz)?`<div class="alt" style="margin-top:7px"><span class="tag ${s.capraz.sik===s.capraz.dogru?"ok":"bad"}">${s.capraz.sik===s.capraz.dogru?"✓ AI de kendi çözdü":"⚠ AI kendi çözemedi"}</span></div>`:""}
+    ${(!opt.tekrar&&s.aiCevap)?`<details><summary>Kayıtlı AI açıklaması</summary><div class="cevap" style="border:none;padding:0;background:none">${mdIsle(s.aiCevap)}</div></details>`:""}
+    <div class="acts">
+      ${opt.tekrar?`<button class="btn sm esit" data-ok="${s.id}">Çözebildim</button>
+        <button class="btn sec sm esit" data-no="${s.id}">Çözemedim</button>`:""}
+      ${opt.tekrar?"":`<button class="btn sec sm" data-sor="${s.id}">AI'ya sor</button>
+        <button class="btn sec sm" data-sil="${s.id}">Sil</button>`}
+      ${(!opt.tekrar&&s.sonrakiTekrar)?`<span class="tag" style="align-self:center">sonraki tekrar ${trTarih(s.sonrakiTekrar)}</span>`:""}
+    </div></div>`;
+}
+function kartOlaylari(kok){
+  kok.querySelectorAll("[data-buyut]").forEach(i=>i.onclick=()=>buyut(i.dataset.buyut));
+  kok.querySelectorAll("[data-ok]").forEach(b=>b.onclick=()=>tekrarSonuc(b.dataset.ok,true));
+  kok.querySelectorAll("[data-no]").forEach(b=>b.onclick=()=>tekrarSonuc(b.dataset.no,false));
+  kok.querySelectorAll("[data-sil]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("Bu kayıt silinsin mi?")) return; await soruSil(b.dataset.sil); toast("Silindi"); ciz(); });
+  kok.querySelectorAll("[data-sor]").forEach(b=>b.onclick=()=>{ git("ai"); aiSecimDoldur(b.dataset.sor); });
+}
+
+function seriHesap(){
+  /* Son 7 gün: hangi günlerde kayıt girdin? Küçük ama motive edici. */
+  const g=[], bugunT=bugun();
+  for(let i=6;i>=0;i--){
+    const t=gunEkle(bugunT,-i);
+    g.push({t, var:SORULAR.some(s=>s.tarih===t)||DENEMELER.some(d=>d.tarih===t)});
+  }
+  let seri=0;
+  for(let i=g.length-1;i>=0;i--){ if(g[i].var) seri++; else if(i<g.length-1) break; }
+  return {gunler:g, seri};
+}
+const GUN_KISA=["Pt","Sa","Ça","Pe","Cu","Ct","Pz"];
+
+function cizBugun(){
+  const el=$("#bugunBody"), bek=tekrarBekleyen();
+
+  if(!SORULAR.length&&!DENEMELER.length){
+    el.innerHTML=`
+      <div class="hero vurgu">
+        <div class="ust">Net Defteri</div>
+        <div class="buyuk" style="font-size:26px">Yanlışların<br>seni yukarı taşısın</div>
+        <div class="alt">Her yanlışını buraya gir. Gerisini defter halleder.</div>
+      </div>
+      <div class="card">
+        <h2>Nasıl işliyor?</h2>
+        <div class="prose">
+          <p><b>1 · Yanlışını kaydet.</b> Fotoğrafını çek, neden kaçırdığını seç. 20 saniye sürer.</p>
+          <p><b>2 · Defter senin yerine hatırlar.</b> Aynı soru yarın, 3 gün sonra, 3 hafta sonra tekrar karşına çıkar. Unutmana izin vermez.</p>
+          <p><b>3 · Ne çalışacağını söyler.</b> Rastgele değil — en çok net kazandıracak konuyu sıraya koyar.</p>
+        </div>
+        <div style="height:16px"></div>
+        <button class="btn" onclick="git('ekle')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+          İlk yanlışını ekle</button>
+      </div>`;
+    return;
+  }
+
+  const ha=hataAnaliz();
+  const dikkat=ha.filter(h=>["dikkat","islem","sure"].includes(h.k)).reduce((a,h)=>a+h.kayip,0);
+  const konu  =ha.filter(h=>["konu","yorum","tuzak","baglam"].includes(h.k)).reduce((a,h)=>a+h.kayip,0);
+  const cozulmus=DENEMELER.filter(d=>!d.plan);
+  const sonD=cozulmus[cozulmus.length-1], ilkD=cozulmus[0];
+  const sr=seriHesap();
+  const bugTekrar=SORULAR.filter(s=>s.tekrarGecmisi?.some(t=>t.t===bugun())).length;
+  const toplamBugun=bek.length+bugTekrar;
+  let s="";
+
+  /* --- Bugün ne yapmalıyım? Tek ve net cevap. --- */
+  if(bek.length){
+    const yuzde=toplamBugun?Math.round(bugTekrar/toplamBugun*100):0;
+    s+=`<div class="hero vurgu">
+      <div class="ust">Bugün yapılacak</div>
+      <div class="buyuk">${bek.length} soru tekrar</div>
+      <div class="alt">Bunları daha önce kaçırmıştın. Fotoğrafa bak, kafandan çöz, sonra işaretle.</div>
+      ${bugTekrar?`<div class="ilerle"><div class="cizgi"><span class="dolu" style="width:${yuzde}%;background:#fff"></span></div>
+        <span class="yazi" style="color:rgba(255,255,255,.9)">${bugTekrar}/${toplamBugun}</span></div>`:""}
+    </div>`;
+  }else{
+    s+=`<div class="hero">
+      <div class="ust">Bugün</div>
+      <div class="buyuk" style="color:var(--ok-ink)">Tekrar bitti</div>
+      <div class="alt">${SORULAR.length?"Bugünlük tekrar listen temiz. Yeni test çözüp yanlışlarını eklemenin tam zamanı.":"Yeni yanlışlarını eklemeye devam et."}</div>
+    </div>`;
+  }
+
+  /* --- planlanan deneme --- */
+  const yakinPlan=DENEMELER.filter(d=>d.plan).sort((a,b)=>a.tarih.localeCompare(b.tarih))
+    .find(d=>gunFark(bugun(),d.tarih)<=1);
+  if(yakinPlan){
+    const f=gunFark(bugun(),yakinPlan.tarih);
+    s+=`<div class="note ${f<0?"bad":"uyari"}"><b>${f<0?"Geciken deneme":f===0?"Bugün deneme var":"Yarın deneme var"}:</b>
+      ${esc(yakinPlan.ad)} (${trTarih(yakinPlan.tarih)}). Çözdüysen sonucunu gir.
+      <div style="height:10px"></div><button class="btn sec sm" onclick="git('ekle')">Sonucu gir</button></div>`;
+  }
+
+  /* --- seri --- */
+  s+=`<div class="card">
+    <h2>${sr.seri>1?`${sr.seri} gündür üst üste`:"Bu hafta"}</h2>
+    <p class="hint" style="margin-bottom:0">${sr.seri>2?"Düzen tutuyorsun. En zor kısım bu.":"Her gün birkaç kayıt, aylar sonra fark yaratır."}</p>
+    <div class="seri">${sr.gunler.map(g=>{
+      const d=new Date(g.t+"T12:00:00").getDay();
+      return `<i class="${g.var?"var":""}" title="${trTarih(g.t)}">${GUN_KISA[(d+6)%7]}</i>`;}).join("")}</div>
+  </div>`;
+
+  /* --- tekrar kartları --- */
+  if(bek.length){
+    s+=`<div class="card">
+      <h2>Tekrar listesi</h2>
+      <p class="hint">Cevabını hatırlıyorsan aralık uzar (3 gün → 1 hafta → 3 hafta → 2 ay). Hatırlamıyorsan yarın yine gelir. Utanılacak bir şey yok, sistem böyle çalışıyor.</p>
+      <div id="tekrarListe">${bek.slice(0,10).map(q=>soruKarti(q,{tekrar:true})).join("")}</div>
+      ${bek.length>10?`<p class="hint" style="margin:12px 0 0">+${bek.length-10} tane daha var. Bugün bu 10'u bitir, gerisi seni yarın bekler.</p>`:""}</div>`;
+  }
+
+  /* --- tek cümlelik teşhis --- */
+  if(SORULAR.length>=5){
+    const o=dikkat/(dikkat+konu||1);
+    s+= o>.45
+      ? `<div class="note uyari"><b>Bunu bilmen lazım:</b> Kaybının %${Math.round(o*100)}'i konu bilmemekten değil — dikkat, işlem ve süreden geliyor. Yani daha çok konu izlemek bunu çözmez. Soru kökünü iki kez okumak, ara adımları yazmak ve 90 saniyeyi geçen soruyu atlamak çözer. <b>Elindeki en ucuz net burada.</b></div>`
+      : `<div class="note"><b>Durum:</b> Kaybının %${Math.round((1-o)*100)}'i konu ve yorum eksiğinden. Bu iyi haber — çalışarak kapanır. Analiz sekmesindeki sırayı takip et, kamp videolarını baştan sona değil o sıraya göre izle.</div>`;
+  }
+
+  /* --- özet sayılar, artık ikinci planda --- */
+  s+=`<div class="card"><h2>Özet</h2>
+    <table><tbody>
+      ${sonD?`<tr><td>Son deneme</td><td class="num"><b>${n2(sonD.toplamNet)} net</b>
+        <div style="font-size:12px;color:var(--ink-3)">${esc(sonD.ad)}${DENEMELER.length>1?` · <span style="color:${sonD.toplamNet>=ilkD.toplamNet?'var(--ok-ink)':'var(--crit-ink)'}">${sonD.toplamNet>=ilkD.toplamNet?"+":""}${n2(sonD.toplamNet-ilkD.toplamNet)}</span>`:""}</div></td></tr>`:""}
+      <tr><td>Kayıtlı yanlışın</td><td class="num"><b>${SORULAR.length}</b></td></tr>
+      <tr><td>Çalışınca kazanacağın</td><td class="num"><b style="color:var(--s1)">${n2(konu)} net</b></td></tr>
+      <tr><td>Dikkatle kazanacağın</td><td class="num"><b style="color:var(--s2)">${n2(dikkat)} net</b></td></tr>
+    </tbody></table>
+    <div style="height:14px"></div>
+    <button class="btn sec" onclick="git('analiz')">Ne çalışmalıyım?</button></div>`;
+
+  /* --- yedek uyarısı, sadece gerçekten gerekince --- */
+  const yd=yedekDurum();
+  if(yd.riskli){
+    s+=`<div class="note bad"><b>Yedeğin eski.</b> Son yedekten beri ${yd.bekleyen} yeni kayıt eklendi.
+      ${yd.dosya?"Uygulama otomatik yedeklemeye çalışıyor ama yazma izni yenilenmeli.":"Otomatik yedeği kurarsan bir daha bunu düşünmen gerekmez."}
+      <div style="height:10px"></div><button class="btn sec sm" onclick="git('ayar')">Yedeği ayarla</button></div>`;
+  }
+
+  s+=`<div class="card">
+    <h2>Test bitti mi?</h2>
+    <p class="hint">Yanlışlarını hemen gir. Bir gün sonra neden kaçırdığını hatırlamazsın — asıl değer o anda yazdığın cümlede.</p>
+    <button class="btn" onclick="git('ekle')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      Yanlış ekle</button></div>`;
+
+  el.innerHTML=s;
+  kartOlaylari(el);
+}
+
+/* ==========================================================================
+   ANALİZ — üç görünüm: öncelik · ders ders · denemeler
+   ========================================================================== */
+let analizGorunum="oncelik", secilenDers=null, denemeSinav="hepsi";
+
+function cizAnaliz(){
+  const el=$("#analizBody");
+  if(!SORULAR.length&&!DENEMELER.length){
+    el.innerHTML=`<div class="card"><div class="empty"><span class="em">📊</span>
+      Kayıt ekledikçe burası dolar.<br>Önce birkaç yanlışını gir.</div></div>`;
+    return;
+  }
+  if(analizGorunum==="ders")   return cizDersAnaliz();
+  if(analizGorunum==="deneme") return cizDenemeler();
+  cizOncelik();
+}
+
+/* ---------- 1) Ne çalışayım ---------- */
+function cizOncelik(){
+  const el=$("#analizBody");
+  const ka=konuAnaliz(), ha=hataAnaliz(), ba=beceriAnaliz();
+  let s="";
+  if(SORULAR.length){
+    s+=`<div class="card"><h2>Kaybın nereden geliyor?</h2>
+      <p class="hint">Hata tipine göre kaybedilen net. Bu grafiğin cevabı ne çalışacağını belirler.</p>
+      ${yatayBar(ha.filter(h=>h.kayip>0).map(h=>({ad:h.ad,deger:h.kayip,renk:h.renk,alt:`(${h.adet})`})),{aria:"hata tipi",padL:window.innerWidth<560?126:250})}
+      <details><summary>Her hata tipi için ne yapmalı?</summary>
+      <table><tbody>${ha.filter(h=>h.adet).map(h=>`<tr><td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${h.renk};margin-right:7px"></span><b>${esc(h.uz)}</b><div style="color:var(--ink-2);font-size:13px;margin-top:4px">${esc(h.cozum)}</div></td><td class="num" style="white-space:nowrap">${n2(h.kayip)}</td></tr>`).join("")}</tbody></table></details></div>`;
+
+    if(ba.length) s+=`<div class="card"><h2>Beceri analizi <span class="tag">2028</span></h2>
+      <p class="hint">2028 YKS bilgi değil <b>beceri</b> ölçecek. Hangi beceride kaybettiğin, hangi konuda kaybettiğin kadar önemli.</p>
+      ${yatayBar(ba.map(b=>({ad:b.ad,deger:b.kayip,alt:`(${b.adet})`})),{aria:"beceri",padL:window.innerWidth<560?120:200})}</div>`;
+
+    const mx=ka[0]?.skor||1;
+    s+=`<div class="card"><h2>Çalışma önceliği</h2>
+      <p class="hint">"En çok yanlış yaptığın" değil, <b>çalışınca en çok net kazandıracak</b> konu üstte.</p>
+      <div class="scroll"><table><thead><tr><th class="num">#</th><th>Konu</th><th class="num">Kayıp</th><th>Öncelik</th></tr></thead><tbody>
+      ${ka.slice(0,15).map((k,i)=>`<tr><td class="num" style="color:var(--ink-3)">${i+1}</td>
+        <td><b>${esc(k.konu)}</b><div style="font-size:12px;color:var(--ink-3)">${esc(k.ders)} · ${k.adet} kayıt</div></td>
+        <td class="num">${n2(k.kayip)}</td>
+        <td style="min-width:76px"><span class="pri">${Math.round(k.skor/mx*100)}</span><div class="bar-track"><span class="bar-mini" style="width:${Math.round(k.skor/mx*100)}%"></span></div></td></tr>`).join("")}
+      </tbody></table></div></div>`;
+
+    const g=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+    s+=`<div class="card"><h2>Önümüzdeki hafta</h2><p class="hint">İlk 6 önceliğe göre. Her konu: kamp videosu → 20-30 soru → yanlışları buraya gir.</p>
+      <table><tbody>${ka.slice(0,6).map((k,i)=>{
+        const b=Object.entries(k.hatalar).sort((x,y)=>y[1]-x[1])[0];
+        return `<tr><td style="color:var(--ink-3);white-space:nowrap;width:1%">${g[i]}</td>
+          <td><b>${esc(k.konu)}</b> <span class="tag">${esc(k.ders)}</span>
+          <div style="color:var(--ink-2);font-size:12.5px;margin-top:4px">${b?esc(HATA_MAP[b[0]].cozum):"Konu tekrarı"}</div></td></tr>`;}).join("")}</tbody></table>
+      <div class="note ok"><b>Pazar:</b> Deneme çöz, akşamı yanlış analizine ayır.</div></div>`;
+  }
+  el.innerHTML=s;
+}
+
+/* ---------- 2) Ders ders ---------- */
+function dersOzetleri(){
+  const m=new Map();
+  SORULAR.forEach(q=>{
+    if(!m.has(q.ders)) m.set(q.ders,{ders:q.ders,adet:0,kayip:0,son:q.tarih,konular:new Set()});
+    const o=m.get(q.ders); o.adet++; o.kayip+=netKaybi(q.durum); o.konular.add(q.konu);
+    if(q.tarih>o.son) o.son=q.tarih;
+  });
+  return [...m.values()].sort((a,b)=>b.kayip-a.kayip);
+}
+function dersNetSerisi(ders){
+  return DENEMELER.filter(d=>d.dersler&&d.dersler[ders])
+    .map(d=>({x:d.ad,y:net(d.dersler[ders].d,d.dersler[ders].y)}));
+}
+function cizDersAnaliz(){
+  const el=$("#analizBody");
+  const oz=dersOzetleri();
+  if(!oz.length){ el.innerHTML=`<div class="card"><div class="empty"><span class="em">📚</span>Henüz ders bazlı kayıt yok.</div></div>`; return; }
+  if(!secilenDers||!oz.some(o=>o.ders===secilenDers)) secilenDers=oz[0].ders;
+
+  const grup={};
+  oz.forEach(o=>{ const sv=DERSLER[o.ders]?.sinav||"TYT"; (grup[sv]=grup[sv]||[]).push(o); });
+
+  let s=`<div class="card"><h2>Dersini seç</h2>
+    <p class="hint">Her ders kendi hafızasını tutar. TYT Matematik ile AYT Matematik ayrı derslerdir.</p>`;
+  for(const sv of ["TYT","AYT"]){
+    if(!grup[sv]) continue;
+    s+=`<div style="font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 8px">${sv}</div>
+      <div class="chips">${grup[sv].map(o=>`<button class="chip mini" data-ders="${esc(o.ders)}" aria-pressed="${o.ders===secilenDers}">
+        ${esc(dersKisa(o.ders))} <span style="opacity:.7">${o.adet}</span></button>`).join("")}</div>`;
+  }
+  s+=`</div>`;
+
+  const o=oz.find(x=>x.ders===secilenDers);
+  const ka=konuAnaliz(q=>q.ders===secilenDers);
+  const soru=SORULAR.filter(q=>q.ders===secilenDers);
+  const hm={}; soru.forEach(q=>{ hm[q.hata]=(hm[q.hata]||0)+netKaybi(q.durum); });
+  const bm={}; soru.forEach(q=>{ if(q.beceri) bm[q.beceri]=(bm[q.beceri]||0)+netKaybi(q.durum); });
+  const seri=dersNetSerisi(secilenDers);
+  const kapsam=(KONULAR[secilenDers]||[]).length;
+  const fark=gunFark(o.son,bugun());
+
+  s+=`<div class="hero">
+    <div class="ust">${esc(secilenDers)} · sınavda ${DERSLER[secilenDers]?.soru||"?"} soru</div>
+    <div class="buyuk">${n2(o.kayip)} net</div>
+    <div class="alt">${o.adet} kayıtta kaybettiğin net. ${o.konular.size} farklı konuda hata var (dersin ${kapsam} konusundan).
+      Son hata ${fark<=0?"bugün":fark+" gün önce"}.</div></div>`;
+
+  if(seri.length>=2) s+=`<div class="card"><h2>${esc(dersKisa(secilenDers))} net gelişimi</h2>
+    <p class="hint">Bu dersin denemelerdeki neti</p>${cizgi(seri,{aria:"ders neti"})}</div>`;
+
+  s+=`<div class="card"><h2>Bu derste zayıf konuların</h2>
+    ${yatayBar(ka.slice(0,10).map(k=>({ad:k.konu,deger:k.kayip,alt:`(${k.adet})`})),{aria:"konu kaybı",padL:window.innerWidth<560?150:260})}</div>`;
+
+  const hl=Object.entries(hm).map(([k,v])=>({ad:HATA_MAP[k]?.ad||k,deger:v,renk:HATA_MAP[k]?.renk})).filter(x=>x.deger>0);
+  if(hl.length) s+=`<div class="card"><h2>Bu derste neden kaybediyorsun?</h2>
+    ${yatayBar(hl,{aria:"ders hata tipi",padL:window.innerWidth<560?126:250})}
+    <div class="note">${(()=>{const en=hl.sort((a,b)=>b.deger-a.deger)[0];
+      const hk=Object.entries(hm).sort((a,b)=>b[1]-a[1])[0][0];
+      return `<b>${esc(en.ad)}</b> başı çekiyor. ${esc(HATA_MAP[hk]?.cozum||"")}`;})()}</div></div>`;
+
+  const bl=Object.entries(bm).map(([k,v])=>({ad:BECERI_MAP[k]?.ad||k,deger:v}));
+  if(bl.length) s+=`<div class="card"><h2>Bu derste hangi becerin zayıf?</h2>
+    ${yatayBar(bl,{aria:"ders beceri",padL:window.innerWidth<560?120:200})}</div>`;
+
+  s+=`<div class="card"><h2>Bu dersteki kayıtların</h2>
+    <p class="hint">${soru.length} kayıt · en yeniden eskiye</p>
+    ${soru.slice(0,8).map(q=>soruKarti(q)).join("")}
+    ${soru.length>8?`<button class="btn sec" onclick="git('arsiv');arsivF='${esc(secilenDers)}';cizArsiv()">Hepsini arşivde gör</button>`:""}</div>`;
+
+  el.innerHTML=s;
+  el.querySelectorAll("[data-ders]").forEach(b=>b.onclick=()=>{ secilenDers=b.dataset.ders; cizDersAnaliz(); window.scrollTo({top:0,behavior:"smooth"}); });
+  kartOlaylari(el);
+}
+
+/* ---------- 3) Denemelerim ---------- */
+function cizDenemeler(){
+  const el=$("#analizBody");
+  const hepsi=DENEMELER.filter(d=>!d.plan);
+  const plan=DENEMELER.filter(d=>d.plan).sort((a,b)=>a.tarih.localeCompare(b.tarih));
+  const l=denemeSinav==="hepsi"?hepsi:hepsi.filter(d=>(d.sinav||"TYT")===denemeSinav);
+
+  let s=`<div class="card"><h2>Deneme takibi</h2>
+    <p class="hint">Çözdüğün her denemeyi buraya gir. Ders ders neti, bir öncekine göre farkı ve gidişatı görürsün.</p>
+    <div class="chips">${[["hepsi","Hepsi"],["TYT","TYT"],["AYT","AYT"]].map(([k,a])=>
+      `<button class="chip mini" data-dsv="${k}" aria-pressed="${denemeSinav===k}">${a}</button>`).join("")}</div>
+  </div>`;
+
+  /* planlananlar */
+  s+=`<div class="card"><h2>Plan</h2>
+    <p class="hint">Çözmeyi planladığın denemeleri yaz — tarihi gelince "Bugün" ekranında hatırlatılır.</p>
+    <div class="row r2" style="margin-bottom:10px">
+      <div><input id="pl_ad" placeholder="Deneme adı"></div>
+      <div><input type="date" id="pl_tarih"></div></div>
+    <div class="btnrow"><button class="btn sec sm" id="planEkle">Plana ekle</button></div>
+    ${plan.length?`<table style="margin-top:12px"><tbody>${plan.map(p=>{
+      const f=gunFark(bugun(),p.tarih);
+      return `<tr><td><b>${esc(p.ad)}</b> <span class="tag">${esc(p.sinav||"TYT")}</span>
+        <div style="font-size:12px;color:${f<0?"var(--crit-ink)":"var(--ink-3)"}">${trTarih(p.tarih)} · ${f<0?`${-f} gün geçti`:f===0?"bugün":`${f} gün sonra`}</div></td>
+        <td class="num" style="white-space:nowrap"><button class="btn sec sm" data-plansil="${p.id}">Kaldır</button></td></tr>`;}).join("")}</tbody></table>`
+      :`<p class="hint" style="margin:12px 0 0">Planda deneme yok.</p>`}</div>`;
+
+  if(!l.length){
+    s+=`<div class="card"><div class="empty"><span class="em">📝</span>${denemeSinav==="hepsi"?"Henüz deneme girmedin.":denemeSinav+" denemesi yok."}<br>
+      <button class="btn sm" style="margin-top:14px" onclick="git('ekle')">Deneme ekle</button></div></div>`;
+    el.innerHTML=s; denemeOlaylari(el); return;
+  }
+
+  /* net grafiği — TYT ve AYT farklı ölçekte, tek çizgide gösterilmez */
+  const tipler=[...new Set(l.map(d=>d.sinav||"TYT"))];
+  s+=`<div class="card"><h2>Net gelişimi</h2>`;
+  if(tipler.length>1){
+    s+=`<p class="hint">TYT 120, AYT 160 soru üzerinden — ikisinin neti aynı grafikte anlamlı olmaz.
+      Yukarıdan <b>TYT</b> ya da <b>AYT</b> seç.</p>
+      ${tipler.map(t=>{const alt=l.filter(d=>(d.sinav||"TYT")===t);
+        return `<div class="note" style="margin:8px 0 0"><b>${t}:</b> ${alt.length} deneme · son net ${n2(alt[alt.length-1].toplamNet)}</div>`;}).join("")}`;
+  }else{
+    s+=`<p class="hint">${l.length} deneme · ${tipler[0]} · tarih sırasına göre</p>
+      ${cizgi(l.map(d=>({x:d.ad,y:d.toplamNet})),{aria:"deneme netleri"})}`;
+  }
+  s+=`</div>`;
+
+  /* tablo */
+  const gruplar=[...new Set(l.flatMap(d=>Object.keys(d.dersler||{}).map(k=>DERSLER[k]?.grup).filter(Boolean)))];
+  s+=`<div class="card"><h2>Tüm denemelerin</h2>
+    <div class="scroll"><table><thead><tr><th>Deneme</th>${gruplar.map(g=>`<th class="num">${esc(g)}</th>`).join("")}<th class="num">Toplam</th></tr></thead><tbody>
+    ${[...l].reverse().map((d,i,arr)=>{
+      const onceki=arr[i+1];
+      const gn={}; Object.entries(d.dersler||{}).forEach(([k,v])=>{ const g=DERSLER[k]?.grup; if(g) gn[g]=(gn[g]||0)+net(v.d,v.y); });
+      const fark=onceki?d.toplamNet-onceki.toplamNet:null;
+      return `<tr data-den="${d.id}" style="cursor:pointer">
+        <td><b>${esc(d.ad)}</b><div style="font-size:12px;color:var(--ink-3)">${trTarih(d.tarih)} · ${esc(d.sinav||"TYT")}${d.sure?` · ${d.sure} dk`:""}</div></td>
+        ${gruplar.map(g=>`<td class="num">${gn[g]!==undefined?n2(gn[g]):"—"}</td>`).join("")}
+        <td class="num"><b>${n2(d.toplamNet)}</b>${fark!==null?`<div style="font-size:11.5px;color:${fark>=0?"var(--ok-ink)":"var(--crit-ink)"}">${fark>=0?"+":""}${n2(fark)}</div>`:""}</td></tr>`;
+    }).join("")}
+    </tbody></table></div>
+    <p class="hint" style="margin:10px 0 0">Ayrıntı için bir denemeye dokun.</p></div>`;
+
+  /* ders ders gidişat */
+  const dersler=[...new Set(l.flatMap(d=>Object.keys(d.dersler||{})))];
+  if(l.length>=2){
+    s+=`<div class="card"><h2>Ders ders gidişat</h2>
+      <p class="hint">Son denemenin neti ve bir öncekine göre farkı</p>
+      <table><tbody>${dersler.map(k=>{
+        const seri=l.filter(d=>d.dersler?.[k]).map(d=>net(d.dersler[k].d,d.dersler[k].y));
+        if(seri.length<1) return "";
+        const son=seri[seri.length-1], onc=seri.length>1?seri[seri.length-2]:null;
+        const f=onc!==null?son-onc:null;
+        const ort=seri.reduce((a,b)=>a+b,0)/seri.length;
+        return `<tr><td><b>${esc(dersKisa(k))}</b><div style="font-size:11.5px;color:var(--ink-3)">${esc(DERSLER[k]?.sinav||"")} · ort ${n2(ort)}</div></td>
+          <td class="num"><b>${n2(son)}</b> / ${DERSLER[k]?.soru||"?"}
+          ${f!==null?`<div style="font-size:11.5px;color:${f>0?"var(--ok-ink)":f<0?"var(--crit-ink)":"var(--ink-3)"}">${f>0?"▲ +":f<0?"▼ ":"— "}${f!==0?n2(Math.abs(f)):""}</div>`:""}</td></tr>`;
+      }).join("")}</tbody></table></div>`;
+  }
+  el.innerHTML=s;
+  denemeOlaylari(el);
+}
+function denemeOlaylari(el){
+  el.querySelectorAll("[data-dsv]").forEach(b=>b.onclick=()=>{ denemeSinav=b.dataset.dsv; cizDenemeler(); });
+  el.querySelectorAll("[data-den]").forEach(r=>r.onclick=()=>denemeDetay(r.dataset.den));
+  el.querySelectorAll("[data-plansil]").forEach(b=>b.onclick=async e=>{
+    e.stopPropagation();
+    DENEMELER=DENEMELER.filter(x=>x.id!==b.dataset.plansil);
+    if(idbVar) try{ await dbSil("denemeler",b.dataset.plansil); }catch(x){}
+    toast("Plandan kaldırıldı"); cizDenemeler();
+  });
+  const pe=$("#planEkle");
+  if(pe) pe.onclick=async()=>{
+    const ad=$("#pl_ad").value.trim(), t=$("#pl_tarih").value;
+    if(!ad||!t){ toast("Ad ve tarih gerekli"); return; }
+    const o={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),ad,tarih:t,
+      sinav:AYAR.sonSinav||"TYT",plan:true,dersler:{},toplamNet:0};
+    DENEMELER.push(o); if(idbVar) try{ await dbKoy("denemeler",o); }catch(x){}
+    $("#pl_ad").value=""; toast("Plana eklendi"); ciz(); cizDenemeler();
+  };
+}
+function denemeDetay(id){
+  const d=DENEMELER.find(x=>x.id===id); if(!d) return;
+  const l=DENEMELER.filter(x=>!x.plan&&(x.sinav||"TYT")===(d.sinav||"TYT"));
+  const i=l.findIndex(x=>x.id===id), onc=i>0?l[i-1]:null;
+  const sat=Object.entries(d.dersler||{}).map(([k,v])=>{
+    const nn=net(v.d,v.y);
+    const on=onc?.dersler?.[k]?net(onc.dersler[k].d,onc.dersler[k].y):null;
+    const f=on!==null?nn-on:null;
+    return `<tr><td><b>${esc(dersKisa(k))}</b><div style="font-size:11.5px;color:var(--ink-3)">${v.d}D ${v.y}Y ${v.bos}B</div></td>
+      <td class="num"><b>${n2(nn)}</b>${f!==null?`<div style="font-size:11.5px;color:${f>0?"var(--ok-ink)":f<0?"var(--crit-ink)":"var(--ink-3)"}">${f>0?"+":""}${n2(f)}</div>`:""}</td></tr>`;
+  }).join("");
+  const ilgili=SORULAR.filter(q=>trKucuk(q.kaynak)===trKucuk(d.ad));
+  $("#modalImg").style.display="none";
+  const m=$("#modal");
+  m.querySelector("#modalIcerik")?.remove();
+  const kutu=document.createElement("div");
+  kutu.id="modalIcerik";
+  kutu.style.cssText="background:var(--card);border-radius:20px;padding:20px;max-width:520px;width:100%;max-height:84vh;overflow:auto";
+  kutu.innerHTML=`<h2 style="margin:0 0 4px;font-size:18px">${esc(d.ad)}</h2>
+    <p class="hint">${trTarih(d.tarih)} · ${esc(d.sinav||"TYT")}${d.sure?` · ${d.sure} dakika`:""}</p>
+    <div class="hero" style="margin-bottom:14px"><div class="ust">Toplam net</div><div class="buyuk">${n2(d.toplamNet)}</div>
+      ${onc?`<div class="alt">${esc(onc.ad)} denemesine göre <b style="color:${d.toplamNet>=onc.toplamNet?"var(--ok-ink)":"var(--crit-ink)"}">${d.toplamNet>=onc.toplamNet?"+":""}${n2(d.toplamNet-onc.toplamNet)}</b></div>`:""}</div>
+    <table><tbody>${sat}</tbody></table>
+    <div class="note" style="margin-top:14px">${ilgili.length
+      ? `Bu denemeden <b>${ilgili.length} yanlış</b> kaydetmişsin.`
+      : `Bu denemeden hiç yanlış kaydetmemişsin. <b>Asıl kazanç orada</b> — yanlışlarını girersen tekrar listene düşer.`}</div>
+    <div class="btnrow" style="margin-top:12px">
+      <button class="btn sec sm" id="mdKapat">Kapat</button>
+      <button class="btn sec sm" id="mdSil" style="color:var(--crit-ink);border-color:var(--crit)">Denemeyi sil</button></div>`;
+  m.appendChild(kutu); m.classList.add("on");
+  kutu.querySelector("#mdKapat").onclick=modalKapat;
+  kutu.querySelector("#mdSil").onclick=async()=>{
+    if(!confirm("Bu deneme silinsin mi?")) return;
+    DENEMELER=DENEMELER.filter(x=>x.id!==id);
+    if(idbVar) try{ await dbSil("denemeler",id); }catch(x){}
+    modalKapat(); toast("Silindi"); ciz(); cizDenemeler();
+  };
+}
+function modalKapat(){
+  const m=$("#modal"); m.classList.remove("on");
+  m.querySelector("#modalIcerik")?.remove();
+  $("#modalImg").style.display="";
+}
+
+/* ---------------- Arşiv ---------------- */
+let arsivF="hepsi";
+function cizArsiv(){
+  const kullanilan=[...new Set(SORULAR.map(q=>q.ders))].sort((a,b)=>String(a).localeCompare(String(b),"tr"));
+  const fl=[{k:"hepsi",ad:"Hepsi"},{k:"foto",ad:"Fotoğraflı"},{k:"zor",ad:"Hâlâ zor"},
+    {k:"__TYT",ad:"TYT"},{k:"__AYT",ad:"AYT"},...kullanilan.map(d=>({k:d,ad:d}))];
+  $("#arsivFiltre").innerHTML=fl.map(f=>`<button class="chip mini" data-f="${esc(f.k)}" aria-pressed="${f.k===arsivF}">${esc(f.ad)}</button>`).join("");
+  $$("#arsivFiltre .chip").forEach(c=>c.onclick=()=>{ arsivF=c.dataset.f; cizArsiv(); });
+
+  const q=trKucuk($("#ara").value);
+  let list=SORULAR.filter(s=>{
+    if(arsivF==="foto"&&!s.foto) return false;
+    if(arsivF==="zor"&&(s.kutu||1)>2) return false;
+    if(arsivF==="__TYT"&&(DERSLER[s.ders]?.sinav||"TYT")!=="TYT") return false;
+    if(arsivF==="__AYT"&&(DERSLER[s.ders]?.sinav||"TYT")!=="AYT") return false;
+    if(!["hepsi","foto","zor","__TYT","__AYT"].includes(arsivF)&&s.ders!==arsivF) return false;
+    if(!q) return true;
+    return [s.konu,s.ders,s.kaynak,s.not,HATA_MAP[s.hata]?.uz,BECERI_MAP[s.beceri]?.ad,s.tarih].some(v=>trKucuk(v).includes(q));
+  });
+  const el=$("#arsivBody");
+  if(!list.length){ el.innerHTML=`<div class="card"><div class="empty">${SORULAR.length?"Bu filtreye uyan kayıt yok.":"Henüz kayıt yok."}</div></div>`; return; }
+  const gr={};
+  list.forEach(s=>{ const a=String(s.tarih).slice(0,7); (gr[a]=gr[a]||[]).push(s); });
+  const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  el.innerHTML=`<div class="card"><p class="hint" style="margin:0 0 12px">${list.length} kayıt${q?` · "${esc($("#ara").value)}" için`:""}</p>`+
+    Object.keys(gr).sort().reverse().map(a=>{
+      const [y,m]=a.split("-");
+      return `<h3 style="font-size:12px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 9px">${AY[+m-1]} ${y} · ${gr[a].length}</h3>`+
+             gr[a].map(s=>soruKarti(s)).join("");
+    }).join("")+`</div>`;
+  kartOlaylari(el);
+}
+$("#ara").oninput=()=>cizArsiv();
+
+function cizGuven(){
+  const et={yuksek:{t:"Güvenilir",c:"var(--good)"},orta:{t:"Dikkatli",c:"var(--warn)"},dusuk:{t:"Riskli",c:"var(--crit)"}};
+  $("#guvenTablo").innerHTML=`<table><tbody>`+GUVEN.map(g=>
+    `<tr><td><b>${esc(g.d)}</b><div style="color:var(--ink-2);font-size:12px;margin-top:2px">${esc(g.n)}</div></td>
+     <td style="white-space:nowrap;width:1%;color:${et[g.s].c};font-weight:650;font-size:12.5px">● ${et[g.s].t}</td></tr>`).join("")+`</tbody></table>`;
+  $("#nedenYanilir").innerHTML=`<div style="font-size:13px;color:var(--ink-2);line-height:1.6">
+    <p style="margin-top:0"><b>1 · Hesap makinesi değil.</b> Bir sonraki en olası kelimeyi seçer. Uzun işlem zincirinde tek basamakta kayarsa, sonrasını o yanlışın üstüne kurar ve emin bir tonla anlatır. Ton, doğruluğun kanıtı değildir.</p>
+    <p><b>2 · Şekli tam göremez.</b> Geometri ve grafikli sorularda açı, uzunluk, konum ilişkilerini tahmin eder. TYT geometrisinin çoğu şekle bağlı olduğundan en riskli alan burası.</p>
+    <p><b>3 · Boş bırakmaya isteksiz.</b> Soru sorulunca cevap üretmeye eğilimli. Bu yüzden ürettiğimiz metinde ona açıkça "bulamazsan bulamadım de" izni veriyoruz.</p>
+    <p><b>4 · Cevabı bilince tersten uydurabilir.</b> Metindeki "her adım bir öncekini gerektirmeli" kuralı bunu engelliyor.</p>
+    <p style="margin-bottom:0"><b>5 · Paragrafta yorum farkı.</b> ÖSYM'nin "en doğru" şıkkı ile modelin makul şıkkı ayrışır. Bu yüzden metinden doğrudan alıntı istiyoruz.</p></div>`;
+}
+
+/* ==========================================================================
+   YAPAY ZEKA
+   ========================================================================== */
+const KURALLAR=`KURALLAR — bunlara harfiyen uy:
+1. Sana doğru cevabı ZATEN veriyorum. Görevin soruyu çözmek değil, o cevaba GÖTÜREN yolu göstermek ve benim nerede saptığımı bulmak.
+2. Cevabı bilmen, çözümü uydurman için bahane değil. Her adım bir öncekinden zorunlu olarak çıkmalı. Sonuçtan geriye kurgu yapma.
+3. Çözümü bitirince SAĞLAMA yap: bulduğun değeri sorunun kendisinde yerine koy, tuttuğunu göster.
+4. Verdiğim doğru cevaba tutarlı bir yoldan ulaşamıyorsan UYDURMA. Şunu yaz: "Bu soruda anahtardaki cevaba tutarlı bir çözüm kuramadım." Sonra nerede tıkandığını söyle. Bunu söylemen başarısızlık değil, doğru davranıştır.
+5. Emin olmadığın her yeri "burada emin değilim" diye işaretle. Kendinden emin ton kullanma.
+6. Kısa yaz. Süslü giriş, özet, motivasyon cümlesi kurma.`;
+const FORMAT=`ÇIKTI FORMATI — tam olarak bu 5 başlık:
+
+**1. Bu soru neyi ölçüyor**
+Tek cümle: hangi kavramı/beceriyi bilmemi bekliyor.
+
+**2. Doğru çözüm**
+Adım adım, her adımda hangi kuralı kullandığını yaz.
+
+**3. Sağlama**
+Sonucu soruda yerine koy, tuttuğunu göster.
+
+**4. Benim hatam**
+İşaretlediğim şıkkı seçen biri hangi düşünce hatasını yapmıştır? O şık hangi tuzak için konmuş? "Muhtemelen" diye konuş, kesinleme.
+
+**5. Tekrar düşmemek için**
+Bu tipte bir soruda uygulayacağım tek bir somut kontrol adımı. "Dikkatli ol" gibi genel tavsiye değil.`;
+const OZEL={
+ "Geometri":`\n\nÖZEL UYARI — GEOMETRİ: Şekli tam göremiyor olabilirsin. Şekilden okuduğun her açı, uzunluk ve konum bilgisini çözüme başlamadan önce açıkça listele ("şekilden okuduğum veriler: ..."). Yanlış okuduysan ben düzeltirim. Emin olmadığın şekil bilgisini sor, tahmin etme.`,
+ "Türkçe":`\n\nÖZEL UYARI — TÜRKÇE: Paragraf sorusuysa gerekçeni metinden DOĞRUDAN ALINTI ile kur. "Metnin genelinden anlaşılıyor ki" deme. Doğru şıkkı desteklerken hangi cümlenin hangi kelimesine dayandığını göster; yanlış şıkları da tek tek metne dayanarak ele. Alıntı yapamıyorsan gerekçen zayıftır, bunu söyle.`,
+ "Temel Matematik":`\n\nÖZEL UYARI — İŞLEM: Her aritmetik adımı ayrı satırda göster. İki basamağı tek satırda birleştirme.`,
+ "Fizik":`\n\nÖZEL UYARI — FİZİK: Birimleri her adımda taşı, sonuçta birim kontrolü yap. Vektörel büyüklüklerde işaret/yön seçimini baştan tanımla.`,
+ "Kimya":`\n\nÖZEL UYARI — KİMYA: Denklem varsa önce denkleştir ve denkleştirdiğini göster. Mol hesabında birim analizini yaz.`
+};
+
+/* ==========================================================================
+   KONU KARTLARI — ders kitabı katmanı
+   Ders kitabının tamamını uygulamaya gömmek ne yasal ne teknik olarak doğru:
+   yüzlerce MB tutar, telefonu yorar ve her soruda API'ye taşınması gerekir.
+   Asıl ihtiyaç zaten kitabın tamamı değil — modelin senin müfredatındaki
+   TANIM, GÖSTERİM ve YÖNTEMİ kullanması. Onun için konu başına küçük bir
+   "kart" yeter. Kart yalnızca o sorunun konusu için isteme eklenir; ek API
+   çağrısı yoktur, maliyeti birkaç yüz kelimedir.
+   Kendi kitabından/kamp videondan not eklersen kart senin yöntemine göre
+   büyür — model de o yöntemi kullanır.
+   ========================================================================== */
+const KONU_KARTI = {
+"Geometri||Yamuk":`Yamuk: yalnızca bir çift kenarı paralel dörtgen. a, c paralel kenarlar (a>c), h yükseklik.
+- Alan = (a+c)·h/2
+- Orta taban (medyan) = (a+c)/2, paralel kenarlara paraleldir ve köşegenleri ortalar.
+- Köşegenlerin kesim noktası paralel kenarları a/c oranında böler.
+- Köşegenlerin ayırdığı üçgenlerden paralel kenarlara ait olanların alan oranı a²/c², yan iki üçgenin alanı eşittir.
+- İkizkenar yamukta taban açıları eşit, köşegenler eşittir.
+- Dik yamukta bir yan kenar tabana diktir ve h'ye eşittir.`,
+"Geometri||Üçgende Alan":`Üçgen alanı:
+- A = taban·yükseklik/2
+- A = (1/2)·a·b·sinC
+- Eşit yükseklikli üçgenlerin alan oranı = tabanların oranı.
+- Kenarortay üçgeni iki eşit alana böler; üç kenarortay altı eşit alanlı üçgen oluşturur.
+- Benzer üçgenlerde alan oranı = benzerlik oranının karesi.
+- İç açıortayın ayırdığı parçalar: komşu kenarlarla orantılıdır (açıortay teoremi).`,
+"Geometri||Üçgende Benzerlik":`Benzerlik ölçütleri: AA, KKK, KAK.
+- Benzerlik oranı k ise: kenarlar k, çevre k, ALAN k² oranındadır.
+- Temel orantı (Thales): paralel doğru üçgenin kenarlarını orantılı böler.
+- Dik üçgende yüksekliğin bağıntıları: h²=p·q, a²=p·c, b²=q·c (öklid).
+- Sık tuzak: benzerlik oranı ile alan oranını karıştırmak.`,
+"Geometri||Çember ve Daire":`- Merkez açı = gördüğü yay. Çevre açı = gördüğü yayın yarısı.
+- Aynı yayı gören çevre açılar eşittir. Çapı gören çevre açı 90°.
+- Teğet, değme noktasında yarıçapa diktir.
+- Teğet-kiriş açı = gördüğü yayın yarısı.
+- İç açı = gördüğü iki yayın toplamının yarısı; dış açı = yayların farkının yarısı.
+- Kirişler teoremi: |AE|·|EC| = |BE|·|ED|. Teğet-kesen: t² = |PA|·|PB|.
+- Daire alanı πr², çevre 2πr; daire dilimi alanı πr²·(α/360).`,
+"Geometri||Özel Üçgenler":`- 30-60-90: kenarlar 1, √3, 2 oranında (30° karşısı en kısa).
+- 45-45-90: 1, 1, √2.
+- Pisagor üçlüleri: 3-4-5, 5-12-13, 8-15-17, 7-24-25 ve katları.
+- İkizkenar üçgende tepeden inen yükseklik aynı zamanda kenarortay ve açıortaydır.
+- Eşkenar üçgen: yükseklik a√3/2, alan a²√3/4.
+- Üçgen eşitsizliği: |b-c| < a < b+c.`,
+"Temel Matematik||Olasılık":`- P(A) = istenen durum / tüm durum, 0 ≤ P ≤ 1.
+- P(A değil) = 1 - P(A). "En az bir" sorularında genelde tümleyenden gitmek kısadır.
+- Ayrık olaylar: P(A veya B) = P(A)+P(B). Genel: P(A∪B)=P(A)+P(B)-P(A∩B).
+- Bağımsız olaylar: P(A ve B) = P(A)·P(B).
+- İADELİ seçim: her çekilişte paydalar aynı kalır. İADESİZ: payda birer azalır — en sık hata burada.
+- Sıra önemliyse permütasyon, önemsizse kombinasyon.`,
+"Temel Matematik||Permütasyon - Kombinasyon":`- Sayma: ardışık seçimlerde çarp, ayrık durumlarda topla.
+- P(n,r)=n!/(n-r)! (sıralı), C(n,r)=n!/(r!(n-r)!) (sırasız).
+- C(n,r)=C(n,n-r). Toplam alt küme sayısı 2^n.
+- Tekrarlı permütasyon: n!/(n1!·n2!·…)
+- Dairesel permütasyon: (n-1)!
+- Karar: "seçilenlerin sırası sonucu değiştiriyor mu?" Değiştirmiyorsa kombinasyon.`,
+"Temel Matematik||Üslü Sayılar":`- aᵐ·aⁿ=aᵐ⁺ⁿ, aᵐ/aⁿ=aᵐ⁻ⁿ, (aᵐ)ⁿ=aᵐⁿ, (a·b)ⁿ=aⁿbⁿ
+- a⁻ⁿ = 1/aⁿ, a⁰ = 1 (a≠0)
+- (-a)ᶜᶦᶠᵗ pozitif, (-a)ᵗᵉᵏ negatif — işaret hatası en sık buradan çıkar.
+- Toplamada üs kuralı YOKTUR: 2³+2³ = 2·2³ = 2⁴ (ortak parantez alınır).
+- Tabanları eşitle ya da üsleri eşitle; denklemde aˣ=aʸ ⇒ x=y (a≠0,1).`,
+"Temel Matematik||Köklü Sayılar":`- √a·√b=√(ab), √a/√b=√(a/b), ⁿ√(aᵐ)=a^(m/n)
+- √(a²)=|a| — mutlak değer unutulursa işaret hatası olur.
+- Paydayı rasyonel yapma: 1/√a = √a/a; 1/(√a+√b) = (√a-√b)/(a-b).
+- İç içe kök: √(a±2√b) biçiminde ise (√x±√y)² açılımını dene.
+- Kök içi negatifse TYT'de tanımsızdır.`,
+"Temel Matematik||Çarpanlara Ayırma":`- a²-b²=(a-b)(a+b)
+- a²±2ab+b²=(a±b)²
+- a³±b³=(a±b)(a²∓ab+b²)
+- x²+(p+q)x+pq=(x+p)(x+q)
+- Ortak parantez ve gruplandırma önce denenir.
+- Sadeleştirmede paydayı sıfır yapan değer tanımsızdır, dışlanmalıdır.`,
+"Temel Matematik||Mutlak Değer":`- |x| = x (x≥0), -x (x<0). |x|≥0 her zaman.
+- |x|=a ⇒ x=a veya x=-a (a≥0). a<0 ise çözüm yok.
+- |x|<a ⇒ -a<x<a. |x|>a ⇒ x<-a veya x>a.
+- |a·b|=|a|·|b|, |a+b| ≤ |a|+|b| (üçgen eşitsizliği).
+- Kritik nokta yöntemi: içi sıfır yapan değerlere göre aralıklara ayır, her aralıkta işareti belirle.`,
+"Temel Matematik||Bölme ve Bölünebilme":`- A = B·C + K, 0 ≤ K < B.
+- 2: son basamak çift. 3: rakamlar toplamı 3'e bölünür. 4: son iki basamak. 5: son basamak 0/5.
+- 8: son üç basamak. 9: rakamlar toplamı 9'a bölünür. 11: dönüşümlü toplam farkı.
+- 6=2·3, 12=3·4 gibi bileşiklerde aralarında asal çarpanların ikisine birden bölünmeli.
+- Bir sayının pozitif tam bölen sayısı: asal çarpanların üslerine 1 eklenip çarpılır.`,
+"Temel Matematik||EBOB - EKOK":`- EBOB·EKOK = a·b (iki sayı için).
+- EBOB: ortak asal çarpanların KÜÇÜK üsleri. EKOK: tüm asal çarpanların BÜYÜK üsleri.
+- "En büyük parça / en çok kişiye eşit dağıtma" → EBOB.
+- "Aynı anda tekrar buluşma / en az kaç sonra" → EKOK.
+- Aralarında asal sayılarda EBOB=1, EKOK=çarpımları.`,
+"Temel Matematik||Yeni Nesil / Bağlam Temelli Problemler":`Bağlam temelli soru çözüm sırası (2028 modelinin ana tipi):
+1. SORU KÖKÜNÜ önce oku — metnin tamamını okumadan ne istendiğini bil.
+2. Metindeki sayısal verileri ve birimleri kenara listele; gereksiz bilgi kasten konur.
+3. İstenen büyüklüğü bir harfle tanımla, veriler arası ilişkiyi tek denkleme çevir.
+4. Tablo/grafik varsa eksen adlarını ve birimi oku — en sık hata eksen yanlış okumaktır.
+5. Sonucu bağlama geri koy: "bu sayı gerçek hayatta anlamlı mı?"
+Not: bu tip sorularda genelde kullanılan matematik kolaydır; zorluk metni modele çevirmektedir.`,
+"Temel Matematik||Hareket - Hız Problemleri":`- yol = hız · zaman. Birimleri en başta eşitle (km/sa ↔ m/sn: ÷3,6 / ×3,6).
+- Zıt yönde yaklaşma/uzaklaşma: hızlar toplanır. Aynı yönde: hızlar çıkarılır.
+- Tur problemi: aynı yönde ilk karşılaşma için hız farkı, zıt yönde hız toplamı kullanılır.
+- Ortalama hız = TOPLAM YOL / TOPLAM ZAMAN (hızların aritmetik ortalaması DEĞİL — klasik tuzak).
+- Trenin köprüyü geçmesi: alınan yol = tren boyu + köprü boyu.`,
+"Temel Matematik||İşçi - Havuz Problemleri":`- Birim zamanda yapılan iş: 1/süre. Birlikte çalışma: hızlar toplanır.
+- x ve y saatte bitirenler birlikte: 1/x + 1/y = 1/t.
+- Boşaltan musluk negatif alınır.
+- İşçi sayısı ile süre ters, iş miktarı ile süre doğru orantılıdır.
+- Kısayol: toplam işi sürelerin EKOK'u seç, işlemler tam sayı çıkar.`,
+"Temel Matematik||Yüzde Problemleri":`- x'in %a'sı = x·a/100.
+- %a artış: ×(1+a/100). %a azalış: ×(1-a/100).
+- Ardışık %a artış sonra %a azalış BAŞA DÖNMEZ: net ×(1-a²/10000).
+- "Neyin yüzdesi" sorusunda payda hangi büyüklükse ona göre hesapla — en sık hata referansı kaydırmaktır.
+- Kâr/zarar maliyet üzerinden, indirim etiket fiyatı üzerinden hesaplanır.`,
+"Türkçe||Paragrafta Yardımcı Düşünce":`Yöntem: her şıkkı metne geri götür.
+- "Aşağıdakilerden hangisine değinilmemiştir?" tipinde: değinilen 4 şıkkı metinde tek tek işaretle, kalan cevaptır.
+- Şık doğru bir bilgi olabilir ama METİNDE geçmiyorsa yanlıştır. Dış bilgi kullanma.
+- Aşırı genelleme ("herkes", "asla", "tek") içeren şıklar genelde çeldiricidir.
+- Metnin söylediğinden fazlasını iddia eden şık yanlıştır.
+- Gerekçeni bir cümleye dayandıramıyorsan o şıkkı seçme.`,
+"Türkçe||Paragrafta Konu / Ana Düşünce":`- Konu: "ne hakkında?" — genelde bir isim tamlamasıyla ifade edilir.
+- Ana düşünce: "yazar bunu niye yazdı?" — bir yargı cümlesidir.
+- Ana düşünce çoğu zaman ilk ya da son cümlededir ama tüm paragrafı kapsamalıdır.
+- Yalnızca bir cümleyi karşılayan şık DAR, metnin dışına taşan şık GENİŞ kapsamlıdır; ikisi de yanlıştır.
+- "Bu parçadan çıkarılamaz" tipinde: çıkarılabilecekleri ele, kalan cevap.`,
+"Türkçe||Anlatım Bozukluğu":`Sık bozukluk türleri:
+- Gereksiz sözcük: eş anlamlıların birlikte kullanımı ("karşılıklı diyalog").
+- Öge eksikliği: ortak kullanılamayan nesne/tümleç ("Ne ondan ne de arkadaşından hoşlanıyor" gibi).
+- Özne-yüklem uyumsuzluğu: tekil/çoğul, kişi uyumu.
+- Tamlama yanlışı: "sosyal ve fen bilimleri" (sosyal bilimler + fen bilimleri).
+- Çatı uyumsuzluğu: edilgen ve etken yüklemin ortak özneye bağlanması.
+- Mantık hatası: sıralama/neden-sonuç tutarsızlığı.
+- Deyim yanlışı ve anlamca çelişen sözcükler.`,
+"Fizik||Basınç":`- Katı basıncı: P = F/A (yüzeye dik kuvvet / temas alanı).
+- Sıvı basıncı: P = h·d·g — yalnızca DERİNLİĞE ve öz kütleye bağlıdır; kabın şekline ve sıvı miktarına bağlı değildir.
+- Toplam basınç = açık hava basıncı + sıvı basıncı.
+- Pascal: kapalı kaptaki sıvıya uygulanan basınç her yöne aynen iletilir.
+- Gaz basıncı kabın her yerinde eşittir (ağırlığı ihmal edilir).`,
+"Kimya||Mol Kavramı":`- 1 mol = 6,02·10²³ tanecik (Avogadro).
+- n = kütle/molar kütle = tanecik sayısı/6,02·10²³
+- NK'da (0 °C, 1 atm) 1 mol gaz 22,4 L.
+- Tepkime hesabında ÖNCE denklemi denkleştir, sonra katsayı oranını kullan.
+- Sınırlayıcı bileşen: mol sayısı katsayıya bölündüğünde en küçük çıkan maddedir; ürün ondan hesaplanır.`,
+"Biyoloji||Kalıtım":`- Homozigot (AA/aa), heterozigot (Aa). Fenotip görünüş, genotip gen yapısı.
+- Monohibrit çaprazlama Aa×Aa → 1AA:2Aa:1aa (fenotip 3:1).
+- Dihibrit AaBb×AaBb → 9:3:3:1.
+- Eşeye bağlı kalıtım X kromozomundadır; erkekte tek X olduğu için hastalık erkekte daha sık görülür.
+- Kan grubu: A ve B eş baskın, 0 çekinik.
+- Soyağacında iki etkilenmemiş bireyden etkilenmiş çocuk çıkıyorsa özellik ÇEKİNİKTİR.`
+};
+
+/* ---- ÇAPRAZ KONTROL ----
+   Modele soruyu ÖNCE cevap anahtarını saklayarak sorarız. Kendi bulduğu şık
+   anahtarla tutmuyorsa, sonraki açıklaması tersten kurgulanmış olabilir.
+   Böylece modelin güvenilirliğini tahmin etmek yerine ÖLÇERİZ. */
+const KOR_PROMPT = s=>`Sen TYT sorularını çözen bir ${s.ders} öğretmenisin. Aşağıdaki soruyu çöz.
+
+KURALLAR:
+1. Cevap anahtarını görmüyorsun. Kendi başına çöz.
+2. Emin değilsen tahmin etmektense "EMİN DEĞİLİM" yaz. Bilmediğini söylemen değerlidir, ceza değildir.
+3. Çok kısa yaz.
+
+ÇIKTI — tam olarak bu iki satır, başka hiçbir şey yazma:
+CEVAP: <tek harf A-E, ya da bulamadıysan ->
+GEREKÇE: <tek cümle>
+GÜVEN: <yüksek / orta / düşük>
+
+SORU (${s.ders} — ${s.konu}):
+${s.foto?"Soru görseli bu mesaja eklidir.":"[soru metni yok]"}${kartBlogu(s.ders,s.konu)}`;
+
+function korAyristir(t){
+  const c=/CEVAP\s*[:：]\s*([A-Ea-e])\b/.exec(t);
+  const g=/GEREKÇE\s*[:：]\s*(.+)/i.exec(t);
+  const v=/GÜVEN\s*[:：]\s*([^\n]+)/i.exec(t);
+  return { sik:c?c[1].toUpperCase():null,
+           gerekce:g?g[1].trim():t.slice(0,180),
+           guven:v?trKucuk(v[1]):null,
+           eminDegil:/EMİN DEĞİLİM/i.test(t) };
+}
+async function geminiCagir(parts,{maxTok=null}={}){
+  const anahtar=AYAR.apiKey, model=AYAR.model||"gemini-2.5-flash";
+  const cfg={temperature:0.2}; if(maxTok) cfg.maxOutputTokens=maxTok;
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(anahtar)}`,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({contents:[{parts}],generationConfig:cfg})});
+  const j=await r.json();
+  if(!r.ok) throw new Error(j?.error?.message||("HTTP "+r.status));
+  const t=(j.candidates?.[0]?.content?.parts||[]).map(x=>x.text).filter(Boolean).join("\n").trim();
+  if(!t) throw new Error("Model boş cevap döndü.");
+  return t;
+}
+function capraBanner(c){
+  /* Bilinçli olarak TEK SATIR: öğrenci uzun bir çapraz-kontrol raporu okumak zorunda kalmasın,
+     tek bakışta "güvenebilir miyim?" sorusuna cevap alsın. */
+  if(!c) return "";
+  if(c.sik && c.sik===c.dogru) return `<div style="margin-bottom:10px"><span class="tag ok">✓ model bunu da kendi çözdü</span></div>`;
+  if(c.sik) return `<div style="margin-bottom:10px"><span class="tag bad">⚠ model kendi çözemedi — dikkatli oku</span></div>`;
+  return `<div style="margin-bottom:10px"><span class="tag">﹖ model emin olamadı</span></div>`;
+}
+function capraStat(){
+  const l=SORULAR.filter(s=>s.capraz&&s.capraz.sik);
+  const t=l.filter(s=>s.capraz.sik===s.capraz.dogru).length;
+  return {toplam:l.length,tutan:t,oran:l.length?Math.round(t/l.length*100):null};
+}
+
+
+const kartAnahtar=(d,k)=>d+"||"+k;
+function kartAl(ders,konu){
+  const a=kartAnahtar(ders,konu);
+  const hazir=KONU_KARTI[a]||"";
+  const benim=(AYAR.kartlar||{})[a]||"";
+  if(!hazir&&!benim) return "";
+  return (hazir?hazir:"")+(benim?(hazir?"\n\nKENDİ NOTLARIM (bunlar önceliklidir, kitabımdaki/hocamın yöntemi):\n"+benim:benim):"");
+}
+async function kartYaz(ders,konu,metin){
+  const k={...(AYAR.kartlar||{})};
+  const a=kartAnahtar(ders,konu);
+  if(metin.trim()) k[a]=metin.trim(); else delete k[a];
+  await ayarKoy("kartlar",k);
+}
+function kartBlogu(ders,konu){
+  const t=kartAl(ders,konu);
+  if(!t) return "";
+  return `\n\nKONU KARTI — ${konu} (${ders})
+Bu, benim müfredatımdaki tanım ve yöntemler. Açıklamanı yaparken ÖNCELİKLE bunları kullan; gösterimi ve adlandırmayı buna uydur.
+Ama dikkat: bu kart sorunun tamamını kapsamayabilir — soru bankaları müfredat dışına çıkabilir. Kartta olmayan bir şey gerekiyorsa kendi bilgini kullan, sadece bunu bana "kartın dışına çıktım: ..." diye söyle.
+---
+${t}
+---`;
+}
+
+function cizKart(){
+  const el=$("#kartAlan"); if(!el) return;
+  const s=SORULAR.find(x=>x.id===$("#ai_secim").value);
+  if(!s){ el.innerHTML=""; return; }
+  const hazir=KONU_KARTI[kartAnahtar(s.ders,s.konu)]||"";
+  const benim=(AYAR.kartlar||{})[kartAnahtar(s.ders,s.konu)]||"";
+  const kelime=Math.round(kartAl(s.ders,s.konu).split(/\s+/).filter(Boolean).length);
+  el.innerHTML=`<details ${benim?"open":""}>
+    <summary>Konu kartı — ${esc(s.konu)} ${kelime?`<span class="tag ok">isteme eklenecek · ~${kelime} kelime</span>`:`<span class="tag">boş</span>`}</summary>
+    <p class="hint">Modelin senin müfredatındaki tanım ve yöntemi kullanmasını sağlar. Kitabından ya da kamp videosundan aldığın notu buraya yapıştır — bu konudaki her soruda otomatik kullanılır. <b>Ek API çağrısı yapmaz</b>, sadece istemi birkaç yüz kelime uzatır.</p>
+    ${hazir?`<div class="note" style="margin-top:0"><b>Hazır kart var.</b><div style="font-size:12.5px;white-space:pre-wrap;margin-top:6px;color:var(--ink-3)">${esc(hazir.slice(0,240))}${hazir.length>240?"…":""}</div></div>`:""}
+    <label style="margin-top:10px">Kendi notun ${hazir?"(hazır kartın üstüne eklenir ve ondan önceliklidir)":""}</label>
+    <textarea id="kartMetin" placeholder="Örn: Hocam yamuk alanını orta taban × yükseklik olarak gösteriyor. Köşegen oranı sorularında şu sırayı kullanıyoruz: ...">${esc(benim)}</textarea>
+    <div class="btnrow" style="margin-top:9px"><button class="btn sec sm" id="kartKaydet">Kartı kaydet</button>
+    ${benim?`<button class="btn sec sm" id="kartSil">Notumu sil</button>`:""}</div>
+  </details>`;
+  $("#kartKaydet").onclick=async()=>{ await kartYaz(s.ders,s.konu,$("#kartMetin").value); toast("Kart kaydedildi"); cizKart(); };
+  if($("#kartSil")) $("#kartSil").onclick=async()=>{ await kartYaz(s.ders,s.konu,""); toast("Silindi"); cizKart(); };
+}
+function aiSecimDoldur(sec=null){
+  const l=SORULAR.slice(0,80);
+  $("#ai_secim").innerHTML = l.length
+    ? l.map(s=>`<option value="${s.id}">${esc(s.konu)} — ${esc(s.kaynak)}${s.no?" #"+esc(s.no):""} (${trTarih(s.tarih)})</option>`).join("")
+    : `<option value="">Önce bir soru ekle</option>`;
+  if(sec) $("#ai_secim").value=sec;
+  cizKart();
+}
+function aiPrompt(tip){
+  const s=SORULAR.find(x=>x.id===$("#ai_secim").value);
+  const takil=$("#ai_takil").value.trim();
+  if(tip==="tek"){
+    if(!s) return null;
+    if(!s.dogru){ toast("Bu kayıtta doğru cevap yok — Arşiv'den ekle"); return null; }
+    const gecmis=SORULAR.filter(x=>x.konu===s.konu&&x.id!==s.id);
+    return `Sen TYT'ye hazırlanan bir öğrenciye yardım eden deneyimli bir ${s.ders} öğretmenisin.
+
+${KURALLAR}${OZEL[s.ders]||""}${kartBlogu(s.ders,s.konu)}
+
+SORU (${s.ders} — ${s.konu}):
+${s.foto?"Soru görseli bu mesaja eklidir. Şekilden/metinden okuduğun verileri önce listele.":"[soru metni girilmemiş — görsel de yoksa bunu söyle ve bilgi iste]"}
+
+CEVAP ANAHTARINA GÖRE DOĞRU CEVAP: ${s.dogru}
+BENİM İŞARETLEDİĞİM: ${s.benim||"(boş bıraktım)"}
+KENDİ NOTUM: ${s.not||"(yok)"}${takil?`\nTAKILDIĞIM YER: ${takil}`:""}
+${gecmis.length?`\nGEÇMİŞİM: Bu konuyu daha önce ${gecmis.length} kez kaçırmışım. O zamanki notlarım: ${gecmis.filter(x=>x.not).slice(0,3).map(x=>`"${x.not}"`).join(" · ")||"(not yok)"}
+Açıklamanı yaparken bu tekrar eden hatayı dikkate al; kök sebebi bulmaya çalış.`:""}
+
+${FORMAT}`;
+  }
+  if(tip==="toplu"){
+    const ka=konuAnaliz().slice(0,12), ha=hataAnaliz().filter(h=>h.adet), ba=beceriAnaliz();
+    const notlar=SORULAR.filter(x=>x.not).slice(0,15).map(x=>`- ${x.ders}/${x.konu}: ${x.not}`);
+    return `Sen TYT/YKS'ye hazırlanan bir öğrencinin çalışma koçusun. Aşağıda benim gerçek hata kaydım var.
+
+KURALLAR:
+1. Sadece aşağıdaki veriye dayan. Veride olmayan şey hakkında yorum yapma, uydurma.
+2. Genel geçer tavsiye verme ("düzenli çalış", "bol soru çöz"). Somut ol.
+3. Kısa yaz.
+
+KONU BAZLI KAYDIM:
+${ka.map(k=>`- ${k.ders}/${k.konu}: ${k.yanlis||0} yanlış, ${k.bos||0} boş — baskın hata: ${(()=>{const b=Object.entries(k.hatalar).sort((x,y)=>y[1]-x[1])[0];return b?HATA_MAP[b[0]].uz:"—";})()}`).join("\n")||"(kayıt yok)"}
+
+HATA TİPİ DAĞILIMIM:
+${ha.map(h=>`- ${h.uz}: ${h.adet} soru (${n2(h.kayip)} net)`).join("\n")||"(kayıt yok)"}
+
+BECERİ DAĞILIMIM (2028 Maarif Modeli beceri temelli ölçüyor):
+${ba.map(b=>`- ${b.ad} (${b.ac}): ${b.adet} soru`).join("\n")||"(işaretlememişim)"}
+
+KENDİ NOTLARIM:
+${notlar.join("\n")||"(not girmemişim)"}
+
+İSTEDİĞİM ÇIKTI:
+**1. Kök sebep** — Bu tabloda yüzeydeki konu isimlerinin altında yatan ortak örüntü ne? Bağlantılı konuları grupla.
+**2. Sıralı çalışma listesi** — En fazla 6 madde, sırayı neden böyle kurduğunu tek cümleyle açıkla.
+**3. Konu çalışmakla çözülmeyecekler** — Dikkat/işlem/süreden gelen kayıp için somut alışkanlık öner.
+**4. 2028 hazırlığı** — Beceri dağılımıma bakınca bağlam temelli yeni nesil sorulara hazır mıyım? Hangi beceriyi ayrıca çalışmalıyım?
+**5. Bana sorman gereken tek soru** — Bu tabloyu daha iyi yorumlaman için eksik olan en kritik bilgi ne?`;
+  }
+  const ders=s?s.ders:"Temel Matematik", konu=s?s.konu:"";
+  return `Sen TYT ${ders} dersini anlatan bir öğretmensin. Konu: ${konu}
+
+KURALLAR:
+1. TYT seviyesinde kal, konu dışına taşma.
+2. Emin olmadığın bilgiyi "bundan emin değilim, kaynaktan doğrula" diye işaretle. Uydurma.
+3. Süslü giriş yapma. Kısa ve yoğun yaz.${OZEL[ders]||""}${kartBlogu(ders,konu)}
+
+İSTEDİĞİM ÇIKTI:
+**1. Tek paragraf özet** — Konunun özü, formülsüz, sezgisel.
+**2. Bilinmesi zorunlu kurallar** — Madde madde; her birinin yanına "TYT'de bu nasıl sorulur" diye tek cümle.
+**3. En çok sorulan 3 kalıp** — Ne sorar, nasıl tanınır, hangi adımla çözülür.
+**4. En sık yapılan 5 hata** — Öğrenciler tam olarak nerede sapıyor, doğrusu ne.
+**5. Beni test et** — Bu konudan 3 soru sor (kolay/orta/zor). Cevapları hemen verme, ben cevaplayınca kontrol et.
+ÖNEMLİ: Sorduğun soruların cevabından emin ol. Emin olamadığın soruyu kurma; kuramıyorsan 2 soru sor.`;
+}
+
+function mdIsle(t){
+  return esc(t)
+    .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+    .replace(/^### (.+)$/gm,"<b>$1</b>")
+    .replace(/^## (.+)$/gm,"<b>$1</b>")
+    .replace(/`([^`]+)`/g,"<code style='background:var(--grid);padding:1px 4px;border-radius:4px'>$1</code>");
+}
+async function panoya(metin,kaynakEl){
+  try{ await navigator.clipboard.writeText(metin); toast("Kopyalandı"); }
+  catch(e){ const r=document.createRange(); r.selectNodeContents(kaynakEl);
+    const sl=getSelection(); sl.removeAllRanges(); sl.addRange(r); toast("Seçildi — kopyala"); }
+}
+function aiUret(){
+  const tip=$("#ai_tip").value;
+  const s=SORULAR.find(x=>x.id===$("#ai_secim").value);
+  const capraAcik = tip==="tek" && s && s.dogru && AYAR.capraz!==false;
+
+  /* Kopyala-yapıştır modunda çapraz kontrol = aynı sohbete iki adımda yapıştırma.
+     1. adımda cevap anahtarı YOK; model kendi cevabını verir, sen tutup tutmadığını görürsün. */
+  if(capraAcik){
+    const p1=KOR_PROMPT(s), p2=aiPrompt("tek");
+    if(!p2) return;
+    $("#aiCikti").innerHTML=`
+      <div class="note"><b>Çapraz kontrol için iki adım var.</b> İkisini de <u>aynı sohbete</u>, sırayla yapıştır.
+      1. adımda modele cevabı vermiyoruz — kendi başına çözebiliyor mu onu göreceksin.</div>
+      <p class="hint" style="margin:12px 0 6px"><b>1. ADIM</b> — bunu yapıştır, fotoğrafı da yükle. Model bir şık söyleyecek.</p>
+      <pre class="prompt" id="pOut1">${esc(p1)}</pre>
+      <div class="btnrow" style="margin-top:8px"><button class="btn sec sm" id="kop1">1. adımı kopyala</button></div>
+      <div class="note ${""}" style="margin-top:14px"><b>Şimdi karşılaştır.</b> Modelin söylediği şık <b>${esc(s.dogru)}</b> mı?
+        <br>• <b>Evet</b> → soruyu gerçekten çözebiliyor, açıklamasına daha çok güvenebilirsin.
+        <br>• <b>Hayır</b> → çözemedi. 2. adımdaki açıklamayı satır satır kontrol et, hiçbir adımı olduğu gibi kabul etme.
+        <br><br><b>Sonucu buraya işaretle</b> ki uygulama modelin sendeki isabet oranını hesaplasın:
+        <div class="btnrow" style="margin-top:9px">
+          <button class="btn sec sm" id="capTut">Tuttu (${esc(s.dogru)} dedi)</button>
+          <button class="btn sec sm" id="capTutma">Tutmadı</button></div></div>
+      <p class="hint" style="margin:14px 0 6px"><b>2. ADIM</b> — aynı sohbete bunu yapıştır.</p>
+      <pre class="prompt" id="pOut2">${esc(p2)}</pre>
+      <div class="btnrow" style="margin-top:8px"><button class="btn sec sm" id="kop2">2. adımı kopyala</button></div>`;
+    $("#kop1").onclick=()=>panoya(p1,$("#pOut1"));
+    $("#kop2").onclick=()=>panoya(p2,$("#pOut2"));
+    $("#capTut").onclick=async()=>{ s.capraz={sik:s.dogru,dogru:s.dogru,gerekce:"",guven:null,tarih:bugun(),elle:true};
+      await soruKaydet(s); toast("İşaretlendi"); ciz(); };
+    $("#capTutma").onclick=async()=>{ s.capraz={sik:"?",dogru:s.dogru,gerekce:"",guven:null,tarih:bugun(),elle:true};
+      await soruKaydet(s); toast("İşaretlendi — bu açıklamaya temkinli yaklaş"); ciz(); };
+    return;
+  }
+
+  const p=aiPrompt(tip);
+  if(!p) return;
+  $("#aiCikti").innerHTML=`<pre class="prompt" id="pOut">${esc(p)}</pre>
+    <div class="btnrow" style="margin-top:10px"><button class="btn sec sm" id="kopyaBtn">Kopyala</button></div>
+    <p class="hint" style="margin-top:9px">Kopyala, ücretsiz bir yapay zekaya yapıştır. Soru fotoğrafını da oraya yüklemeyi unutma.</p>`;
+  $("#kopyaBtn").onclick=()=>panoya(p,$("#pOut"));
+}
+async function aiSor(){
+  if(!AYAR.apiKey){ toast("Önce Ayarlar'dan ücretsiz API anahtarını gir"); git("ayar"); return; }
+  const tip=$("#ai_tip").value;
+  const s=SORULAR.find(x=>x.id===$("#ai_secim").value);
+  const sozelmi = tip==="tek" && s && dersTuru(s.ders)==="sozel";
+  /* Sözel derste (Türkçe/Tarih/Coğrafya/Felsefe/Din/Edebiyat) çapraz kontrol AYAR'dan bağımsız
+     her zaman çalışır — bu derslerde senin video çözümü gibi bağımsız bir kontrolün yok, o yüzden
+     güvenlik ayarı kapatılamaz. Sayısal derste (Matematik/Geometri/Fizik/Kimya/Biyoloji) kullanıcı
+     tercihine uyulur, çünkü orayı zaten video çözümüyle kontrol ediyorsun. */
+  const capraAcik = tip==="tek" && s && s.dogru && (AYAR.capraz!==false || sozelmi);
+  let capraz=null, banner="";
+  const gorsel = s?.foto ? [{inline_data:{mime_type:"image/jpeg",data:await blobB64(s.foto)}}] : [];
+
+  try{
+    /* 1. AŞAMA — cevap anahtarı GİZLİ. Model kendi başına çözebiliyor mu? */
+    if(capraAcik){
+      $("#aiCikti").innerHTML=`<div class="cevap"><span class="spin"></span><b>1/2 · Çapraz kontrol</b><br>
+        <span style="font-size:13px;color:var(--ink-2)">Soruyu modele cevap anahtarını göstermeden soruyorum. Kendi başına çözebiliyor mu, onu ölçüyorum.</span></div>`;
+      try{
+        const kor=await geminiCagir([{text:KOR_PROMPT(s)},...gorsel],{maxTok:300});
+        const a=korAyristir(kor);
+        capraz={...a,dogru:s.dogru,tarih:bugun()};
+      }catch(e){ capraz=null; }
+      banner=capraBanner(capraz);
+    }
+
+    /* GÜVENLİK KAPISI — sözel derste model kendi çözemediyse (ya da net bir şık veremediyse)
+       açıklamayı HİÇ ÜRETMİYORUZ. Amaç: yanlış bir tarih/edebiyat/coğrafya bilgisini asla
+       ekranına getirmemek. Sayısal derslerde bu kapı yok, çünkü zaten video çözümüyle
+       karşılaştırıyorsun — orada modelin yanılması senin için ölümcül değil. */
+    const guvenli = capraz && capraz.sik && capraz.sik===s.dogru;
+    if(sozelmi && capraAcik && !guvenli){
+      s.capraz=capraz; await soruKaydet(s);
+      $("#aiCikti").innerHTML=`<div class="note bad" style="margin-bottom:0">
+        <b>Açıklama gösterilmedi.</b> Model bu soruyu cevap anahtarını görmeden çözemedi, bu ders sözel olduğu için
+        (senin bağımsız bir kontrol yolun — video çözümü gibi — olmadığı için) yanlış öğrenme riskine girmiyoruz.
+        <br><br>Bunun yerine kaynağın çözümüne, öğretmenine ya da kitabına bak.</div>`;
+      ciz();
+      return;
+    }
+
+    /* 2. AŞAMA — cevap anahtarı AÇIK. Yol + hata teşhisi. */
+    let p=aiPrompt(tip); if(!p) return;
+    if(capraz?.sik && capraz.sik!==s.dogru){
+      p+=`\n\nEK BİLGİ — SENİN KENDİ HATAN: Bu soruyu az önce cevap anahtarını görmeden sana sordum ve sen "${capraz.sik}" dedin; oysa doğru cevap ${s.dogru}. Yani bu soruyu gerçekte çözemedin.
+Bu yüzden: (a) kendi nerede saptığını da bul ve açıkça söyle, (b) çözümü uydurma pahasına tamamlamaya çalışma — hâlâ tutarlı bir yol kuramıyorsan bunu dürüstçe yaz.`;
+    }
+    $("#aiCikti").innerHTML=`${banner}<div class="cevap"><span class="spin"></span>${capraAcik?"<b>2/2 · Açıklama</b><br>":""}Hatanı analiz ediyor…</div>`;
+    const metin=await geminiCagir([{text:p},...(tip==="tek"?gorsel:[])]);
+
+    $("#aiCikti").innerHTML=`${banner}<div class="cevap">${mdIsle(metin)}</div>
+      <div class="btnrow" style="margin-top:10px">${tip==="tek"&&s?`<button class="btn sec sm" id="kaydetCevap">Soruya kaydet</button>`:""}</div>
+      <p class="hint" style="margin-top:9px">Çözümü kendi cevap anahtarınla karşılaştır. "Emin değilim" dediği yerlerde ona güvenme.</p>`;
+    if(tip==="tek"&&s){
+      if(capraz){ s.capraz=capraz; await soruKaydet(s); ciz(); }
+      $("#kaydetCevap").onclick=async()=>{ s.aiCevap=metin; await soruKaydet(s);
+        toast("Kaydedildi — arşivde soruyla birlikte duracak"); ciz(); };
+    }
+  }catch(e){
+    const m=String(e.message||e);
+    const kota=/429|quota|rate/i.test(m);
+    $("#aiCikti").innerHTML=`<div class="note bad"><b>Bağlanamadı.</b> ${esc(m)}
+      <br><br>${kota?`Günlük ücretsiz kotan dolmuş görünüyor. Yarın sıfırlanır. O zamana kadar "Metni üret" ile kopyala-yapıştır kullan — o sınırsız.`
+      :`Sık nedenler: anahtar yanlış; model adı değişmiş (Ayarlar'dan güncelle); ya da dosyayı <code>file://</code> ile açtığın için tarayıcı isteği engelliyor — bu durumda "Metni üret"i kullan.`}</div>`;
+  }
+}
+$("#ai_secim").onchange=cizKart;
+$("#aiUretBtn").onclick=aiUret;
+$("#aiSorBtn").onclick=aiSor;
+
+/* ==========================================================================
+   AYARLAR · YEDEK · KURULUM
+   ========================================================================== */
+function cizAyar(){
+  const fotoSay=SORULAR.filter(s=>s.foto).length;
+  const boyut=SORULAR.reduce((a,s)=>a+(s.foto?.size||0),0);
+  $("#ayarBody").innerHTML=`
+  <div class="card">
+    <h2>Yapay zeka bağlantısı</h2>
+    <p class="hint">Uygulama kendi başına yapay zeka <b>içermez</b> — senin seçtiğin servise bağlanır. Google AI Studio'dan ücretsiz bir anahtar alıp buraya yapıştırırsan fotoğraflı soruları doğrudan bu ekrandan sorabilirsin. Anahtarını girmezsen "Metni üret" ile kopyala-yapıştır çalışır; o da tamamen ücretsizdir.</p>
+    <div class="fld"><label>API anahtarı (yalnızca bu cihazda saklanır)</label>
+      <div style="display:flex;gap:8px;align-items:stretch">
+        <input id="a_key" type="text" inputmode="text" placeholder="AIza…" value="${esc(AYAR.apiKey||"")}"
+          autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:0">
+        <button type="button" class="btn sec sm" id="a_keyGizle" style="white-space:nowrap">Gizle</button>
+      </div>
+      <p class="hint" style="margin:6px 0 0">Yapıştırma çalışmıyorsa kutuya <b>uzun bas</b> — açılan menüden "Yapıştır" seçeneği çıkar.</p></div>
+    <div class="fld"><label>Model adı</label>
+      <input id="a_model" placeholder="gemini-2.5-flash" value="${esc(AYAR.model||"gemini-2.5-flash")}">
+      <p class="hint" style="margin:6px 0 0">Model isimleri zamanla değişir. Bağlantı hatası alırsan Google AI Studio'daki güncel adı buraya yaz — uygulamayı değiştirmene gerek kalmaz.</p></div>
+    <div class="fld"><label>Çapraz kontrol</label>
+      <div class="chips" id="a_capraz">
+        <button type="button" class="chip" data-v="acik" aria-pressed="${AYAR.capraz!==false}">Açık — önerilen</button>
+        <button type="button" class="chip" data-v="kapali" aria-pressed="${AYAR.capraz===false}">Kapalı</button></div>
+      <p class="hint" style="margin:8px 0 0">Açıkken her soru modele <b>iki kez</b> gider: önce cevabı gizleyerek (çözebiliyor mu?), sonra açıklama için. Bu, isteği ikiye katlar ama modelin uydurduğu çözümleri yakalar. Kotan sıkışırsa sayısal derslerde kapatabilirsin.
+      <br><br><b>Türkçe, Tarih, Coğrafya, Felsefe, Din, Edebiyat gibi sözel derslerde bu ayar her zaman açık kalır</b> — orada bağımsız bir kontrol yolun (video çözümü gibi) olmadığından, model tutturamazsa açıklama hiç gösterilmez, kapatılamaz.</p></div>
+    <button class="btn" id="ayarKaydet">Kaydet</button>
+    <details><summary>Ücretsiz anahtar nasıl alınır?</summary>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.65">
+      <p style="margin-top:0">1 · <b>aistudio.google.com</b> adresine Google hesabınla gir.<br>
+      2 · "Get API key" / "API anahtarı al" de.<br>
+      3 · Oluşan <code>AIza…</code> ile başlayan anahtarı kopyala, yukarı yapıştır.</p>
+      <p style="margin-bottom:0">Kredi kartı istemez. Ücretsiz kotanın günlük bir sınırı vardır; günde birkaç düzine soru için fazlasıyla yeter. Kotayı aşarsan ertesi gün sıfırlanır ya da kopyala-yapıştır moduna geçersin.</p></div></details>
+    <div class="note bad" style="margin-bottom:0"><b>Anahtarını kimseyle paylaşma.</b> Bu cihazda kalır, hiçbir yere gönderilmez.</div>
+  </div>
+
+  <div class="card">
+    <h2>Alanın</h2>
+    <p class="hint">AYT'de yalnızca alanının testlerini çözersin. Seçimin ders listelerini ve deneme girişini belirler; TYT herkes için aynıdır.</p>
+    <div class="chips" id="a_alan">${Object.entries(ALANLAR).map(([k,a])=>
+      `<button type="button" class="chip" data-v="${k}" aria-pressed="${aktifAlan()===k}">${a}</button>`).join("")}</div>
+    <p class="hint" style="margin:12px 0 0">${aktifAlan()==="say"?"Sayısal: AYT Matematik + Fizik, Kimya, Biyoloji."
+      :aktifAlan()==="ea"?"Eşit Ağırlık: AYT Matematik + Edebiyat, Tarih-1, Coğrafya-1."
+      :"Sözel: Edebiyat, Tarih-1/2, Coğrafya-1/2, Felsefe Grubu, Din."}</p>
+  </div>
+
+  <div class="card">
+    <h2>Otomatik yedek</h2>
+    <p class="hint">Yedekler kümülatiftir: en yenisi, eskisinin içindeki her şeyi zaten taşır. Bu yüzden defter <b>tek bir dosya tutar ve her seferinde onun üzerine yazar</b> — indirilenler klasörün onlarca eski yedekle dolmaz.</p>
+    <div id="yedekDurumKutu"></div>
+    <div class="btnrow" style="margin-top:12px">
+      ${fsaVar()?`<button class="btn" id="fsaKurBtn">${AYAR.dosyaTut?"Yedek dosyasını değiştir":"Otomatik yedeği kur"}</button>`:""}
+      <button class="btn ${fsaVar()&&AYAR.dosyaTut?"sec":""}" id="yedekBtn">Yedeği indir</button>
+    </div>
+    <div class="btnrow" style="margin-top:9px">
+      <button class="btn sec" id="paylasBtn">Yedeği paylaş</button>
+      <button class="btn sec" id="geriBtn">Yedekten geri yükle</button>
+    </div>
+    <input type="file" id="geriInput" accept=".json" class="sr">
+    <details>
+      <summary>Cihaz içi anlık görüntüler</summary>
+      <p class="hint">Defter son ${ANLIK_ADET} anlık görüntüyü kendi içinde tutar; dördüncüsü gelince en eskisini otomatik siler. Kazayla bir şey sildiysen buradan anında geri alırsın. Yer kaplamasın diye bunlarda fotoğraf yoktur — <b>fotoğraflar yalnızca dosya yedeğinde</b> saklanır.</p>
+      <div id="anlikListe"></div>
+    </details>
+    ${fsaVar()?"":`<div class="note uyari" style="margin-bottom:0"><b>Bu tarayıcı otomatik dosya yedeğini desteklemiyor.</b> Chrome'un güncel sürümünde çalışır. Şimdilik "Yedeği paylaş" ile Google Drive'a ya da kendine WhatsApp'tan gönderebilirsin — tek dokunuş.</div>`}
+  </div>
+
+  <div class="card">
+    <h2>Hafıza</h2>
+    <table><tbody>
+      <tr><td>Kayıtlı yanlış</td><td class="num"><b>${SORULAR.length}</b></td></tr>
+      <tr><td>Fotoğraflı</td><td class="num"><b>${fotoSay}</b></td></tr>
+      <tr><td>Deneme</td><td class="num"><b>${DENEMELER.length}</b></td></tr>
+      <tr><td>Fotoğrafların boyutu</td><td class="num"><b>${boyut>1048576?(boyut/1048576).toFixed(1)+" MB":Math.round(boyut/1024)+" KB"}</b></td></tr>
+      <tr><td>Depolama</td><td class="num"><b>${idbVar?"kalıcı":"geçici"}</b></td></tr>
+    </tbody></table>
+    ${idbVar?"":`<div class="note bad" style="margin-bottom:0">Bu görünümde veriler kalıcı değil. Dosyayı telefonuna indirip oradan aç.</div>`}
+    <div style="height:12px"></div>
+    <button class="btn sec" id="csvBtn">Soruları CSV olarak indir</button>
+  </div>
+
+  <div class="card">
+    <h2>Telefona kur</h2>
+    <div style="font-size:13px;color:var(--ink-2);line-height:1.65">
+    <p style="margin-top:0"><b>iPhone:</b> Safari'de aç → alttaki paylaş simgesi <b>↑</b> → "Ana Ekrana Ekle".</p>
+    <p><b>Android:</b> Chrome'da aç → sağ üst <b>⋮</b> → "Ana ekrana ekle" / "Uygulamayı yükle".</p>
+    <p><b>Bilgisayar:</b> Dosyaya çift tıkla, tarayıcıda açılır. Chrome'da adres çubuğunun sağındaki kur simgesine basarsan ayrı bir pencere olarak da açılır.</p>
+    <p style="margin-bottom:0">Sonrasında normal bir uygulama gibi simgeden açılır, internet gerekmez. (Yapay zekaya doğrudan sormak hariç — o internet ister.)
+    <br><b>Not:</b> telefon ve bilgisayar ayrı hafıza tutar; ikisini eşitlemek için yedek dosyasını aktarman gerekir.</p></div>
+    <details><summary>Kendi adresine kurmak istersen — 3 dakika, ücretsiz</summary>
+      <div style="font-size:13px;color:var(--ink-2);line-height:1.65">
+      <p style="margin-top:0">Dosyayı bir yere yüklersen her cihazdan aynı adresten açarsın ve "doğrudan sor" özelliği sorunsuz çalışır:</p>
+      <p style="margin-bottom:0">1 · <b>app.netlify.com/drop</b> adresine git.<br>
+      2 · Bu HTML dosyasını sürükleyip bırak.<br>
+      3 · Sana bir adres verir. Telefonda o adresi aç, ana ekrana ekle. Ücretsiz.<br>
+      <span style="color:var(--ink-3)">Not: veriler yine sadece senin cihazında kalır, adrese yüklenmez.</span></p></div></details>
+  </div>
+
+  <div class="card">
+    <h2>Nasıl çalışır</h2>
+    <div style="font-size:13px;color:var(--ink-2);line-height:1.7">
+      <p style="margin-top:0"><b>1 · Test bitince yanlışlarını gir.</b> Fotoğrafını çek, hata tipini dürüst seç. Soru başına 20 saniye.</p>
+      <p><b>2 · Ertesi gün "Bugün" sekmesine bak.</b> Dünkü yanlışların karşına çıkar. Çözebiliyorsan aralık uzar (3 gün → 1 hafta → 3 hafta → 2 ay → 5 ay). Çözemiyorsan başa döner.</p>
+      <p><b>3 · Haftada bir Analiz'e bak.</b> İlk 6 konuyu çalış, kamp videolarını o sıraya göre izle.</p>
+      <p style="margin-bottom:0"><b>4 · Takıldığında AI'ya sor.</b> Doğru cevabı sen anahtardan verirsin, o sadece yolu ve senin hatanı açıklar.</p>
+    </div>
+    <div class="note"><b>2028 notu:</b> MEB, Maarif Modeli'ne uyumlu <b>beceri ve bağlam temelli</b> soru modelinin 2028 YKS'de uygulanacağını açıkladı. Çoktan seçmeli format duruyor, değişen şey soruların kurgusu. Bu yüzden her kayıtta "hangi beceride takıldın" da soruluyor — Analiz'deki beceri grafiği tam da bunu ölçer.</div>
+  </div>
+
+  <div class="card"><h2>Tehlikeli bölge</h2>
+    <button class="btn sec" id="temizleBtn" style="color:var(--crit);border-color:var(--crit)">Tüm verileri sil</button></div>`;
+
+  $("#a_alan")?.querySelectorAll(".chip").forEach(c=>c.onclick=async()=>{
+    await ayarKoy("alan",c.dataset.v);
+    dersSecDoldur(); denemeGirisiKur(); toast("Alan: "+ALANLAR[c.dataset.v]); ciz();
+  });
+  $("#a_capraz").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{
+    $("#a_capraz").querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));
+    c.setAttribute("aria-pressed","true");
+  });
+  $("#a_keyGizle").onclick=()=>{
+    const i=$("#a_key"), b=$("#a_keyGizle"), gizliyken=i.type==="password";
+    i.type=gizliyken?"text":"password"; b.textContent=gizliyken?"Gizle":"Göster";
+  };
+  $("#ayarKaydet").onclick=async()=>{
+    await ayarKoy("apiKey",$("#a_key").value.trim());
+    await ayarKoy("model",$("#a_model").value.trim()||"gemini-2.5-flash");
+    await ayarKoy("capraz", $("#a_capraz").querySelector('.chip[aria-pressed="true"]')?.dataset.v!=="kapali");
+    toast("Kaydedildi"); ciz();
+  };
+  $("#yedekBtn").onclick=yedekAl;
+  $("#geriBtn").onclick=()=>$("#geriInput").click();
+  $("#geriInput").onchange=yedekYukle;
+  $("#csvBtn").onclick=csvAl;
+  if($("#fsaKurBtn")) $("#fsaKurBtn").onclick=dosyaYedegiKur;
+  if($("#paylasBtn")) $("#paylasBtn").onclick=yedekPaylas;
+  cizYedekDurum(); cizAnlikListe();
+  $("#temizleBtn").onclick=async()=>{
+    if(!confirm("Tüm soru, fotoğraf ve deneme kayıtların silinecek. Bu geri alınamaz. Emin misin?")) return;
+    SORULAR=[]; DENEMELER=[];
+    if(idbVar){ try{ await dbBosalt("sorular"); await dbBosalt("denemeler"); }catch(e){} }
+    toast("Silindi"); ciz();
+  };
+}
+
+function cizYedekDurum(){
+  const el=$("#yedekDurumKutu"); if(!el) return;
+  const d=yedekDurum();
+  if(!AYAR.sonYedek){
+    el.innerHTML=`<div class="note ${SORULAR.length>3?"bad":""}"><b>Henüz yedek alınmadı.</b>
+      ${fsaVar()?"Aşağıdan bir kez kur, sonrasında defter kendi kendine yedekler — bir daha düşünmezsin."
+                :"Aşağıdan yedeğini indir ya da paylaş."}</div>`;
+    return;
+  }
+  const sa=Math.floor(d.saat), ne = sa<1?"az önce" : sa<24?`${sa} saat önce` : `${Math.floor(sa/24)} gün önce`;
+  const iyi = d.bekleyen===0;
+  el.innerHTML=`<div class="note ${iyi?"ok":d.riskli?"bad":"uyari"}">
+    <b>Son yedek: ${ne}.</b> ${AYAR.sonYedekAdet||0} kayıt yedekli${d.dosya?(d.dosyaOk?", dosyaya yazıldı":", ama dosyaya yazılamadı — izin yenilenmeli"):""}.
+    ${d.bekleyen?`<br>O zamandan beri <b>${d.bekleyen} yeni kayıt</b> eklendi.`:`<br>Bekleyen kayıt yok, her şey güvende.`}</div>`;
+}
+async function cizAnlikListe(){
+  const el=$("#anlikListe"); if(!el) return;
+  const l=await anlikListe();
+  if(!l.length){ el.innerHTML=`<p class="hint" style="margin:0">Henüz anlık görüntü yok.</p>`; return; }
+  el.innerHTML=`<table><tbody>${l.map((y,i)=>{
+    const t=new Date(y.z);
+    return `<tr><td><b>${i===0?"En yeni":`${i+1}. sırada`}</b>
+      <div style="font-size:12px;color:var(--ink-3)">${t.toLocaleString("tr-TR")} · ${y.adet} kayıt · ${(y.boyut/1024).toFixed(0)} KB</div></td>
+      <td class="num"><button class="btn sec sm" data-anlik="${y.z}">Geri yükle</button></td></tr>`;}).join("")}</tbody></table>`;
+  el.querySelectorAll("[data-anlik]").forEach(b=>b.onclick=async()=>{
+    const y=(await anlikListe()).find(x=>String(x.z)===b.dataset.anlik); if(!y) return;
+    if(!confirm("Bu anlık görüntüye dönülecek. Mevcut kayıtların üzerine yazılacak ve FOTOĞRAFLAR GERİ GELMEZ (anlık görüntülerde fotoğraf tutulmaz). Devam?")) return;
+    await paketYukle(JSON.parse(y.veri)); toast("Geri yüklendi");
+  });
+}
+async function yedekPaylas(){
+  const metin=await paketYap({fotograflar:true});
+  const dosya=new File([metin],`net-defteri-${bugun()}.json`,{type:"application/json"});
+  try{
+    if(navigator.canShare?.({files:[dosya]})){
+      await navigator.share({files:[dosya],title:"Net Defteri yedeği"});
+      await ayarKoy("sonYedek",new Date().toISOString());
+      await ayarKoy("sonYedekAdet",SORULAR.length);
+      ciz(); return;
+    }
+  }catch(e){ if(e?.name==="AbortError") return; }
+  indir(`net-defteri-${bugun()}.json`,metin,"application/json");
+  toast("Paylaşım desteklenmiyor — indirildi");
+}
+function indir(ad,icerik,tur){
+  const b=icerik instanceof Blob?icerik:new Blob([icerik],{type:tur});
+  const u=URL.createObjectURL(b), a=document.createElement("a");
+  a.href=u; a.download=ad; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),2000);
+}
+async function yedekAl(){
+  toast("Yedek hazırlanıyor…");
+  const metin=await paketYap({fotograflar:true});
+  indir(`net-defteri-${bugun()}.json`,metin,"application/json");
+  await ayarKoy("sonYedek",new Date().toISOString());
+  await ayarKoy("sonYedekAdet",SORULAR.length);
+  toast("İndirildi — güvenli bir yere kopyala"); ciz();
+}
+function b64Blob(b64,tur="image/jpeg"){
+  const bin=atob(b64), u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  return new Blob([u],{type:tur});
+}
+/* Hem dosya yedeğini hem cihaz içi anlık görüntüyü aynı yol yükler */
+async function paketYukle(d){
+  SORULAR=[]; DENEMELER=[];
+  if(idbVar){ try{ await dbBosalt("sorular"); await dbBosalt("denemeler"); }catch(x){} }
+  for(const s of (d.sorular||[])){
+    const o={...s};
+    if(o.fotoB64){ try{ o.foto=b64Blob(o.fotoB64); }catch(x){} delete o.fotoB64; }
+    SORULAR.push(o); if(idbVar) try{ await dbKoy("sorular",o); }catch(x){}
+  }
+  for(const dn of (d.denemeler||[])){ DENEMELER.push(dn); if(idbVar) try{ await dbKoy("denemeler",dn); }catch(x){} }
+  SORULAR.sort((a,b)=>(b.olusturma||0)-(a.olusturma||0));
+  DENEMELER.sort((a,b)=>String(a.tarih).localeCompare(String(b.tarih)));
+  await ayarKoy("sonYedekAdet",SORULAR.length);
+  ciz();
+  return SORULAR.length;
+}
+async function yedekYukle(e){
+  const f=e.target.files[0]; if(!f) return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d.sorular&&!d.denemeler) throw new Error("biçim");
+    const fotoVar=(d.sorular||[]).some(x=>x.fotoB64);
+    if(!confirm(`${(d.sorular||[]).length} soru ve ${(d.denemeler||[]).length} deneme yüklenecek${fotoVar?" (fotoğraflar dahil)":" (bu yedekte fotoğraf yok)"}.\n\nMevcut kayıtların üzerine yazılacak. Devam?`)) { e.target.value=""; return; }
+    const n=await paketYukle(d);
+    toast(`Yüklendi: ${n} soru, ${DENEMELER.length} deneme`);
+  }catch(err){ toast("Dosya okunamadı — geçerli bir yedek mi?"); }
+  e.target.value="";
+}
+function csvAl(){
+  const b=["Tarih","Kaynak","SoruNo","Ders","Konu","Durum","HataTipi","Beceri","Zorluk","Benim","Dogru","Kutu","SonrakiTekrar","Not"];
+  const r=SORULAR.map(s=>[s.tarih,s.kaynak,s.no,s.ders,s.konu,s.durum,HATA_MAP[s.hata]?.uz||"",BECERI_MAP[s.beceri]?.ad||"",s.zor,s.benim,s.dogru,s.kutu,s.sonrakiTekrar,s.not]
+    .map(v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`).join(","));
+  indir(`net-defteri-${bugun()}.csv`,"﻿"+[b.join(","),...r].join("\n"),"text/csv;charset=utf-8");
+  toast("CSV indirildi");
+}
+
+/* ==========================================================================
+   PWA · TEMA · BAŞLATMA
+   ========================================================================== */
+let kurulumOlayi=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); kurulumOlayi=e; });
+/* Sistem → Açık → Koyu → AMOLED siyah (A55'in ekranında hem güzel durur hem pil yer) */
+const TEMALAR=[{k:"",ad:"Sistem"},{k:"light",ad:"Açık"},{k:"dark",ad:"Koyu"},{k:"amoled",ad:"Siyah"}];
+function temaUygula(k){
+  if(k) document.documentElement.setAttribute("data-theme",k);
+  else document.documentElement.removeAttribute("data-theme");
+  const koyu = k==="dark"||k==="amoled"||(!k&&matchMedia("(prefers-color-scheme:dark)").matches);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",
+    k==="amoled"?"#000000":koyu?"#1a1a19":"#f4f4f1");
+}
+$("#temaBtn").onclick=()=>{
+  const c=document.documentElement.getAttribute("data-theme")||"";
+  const i=(TEMALAR.findIndex(t=>t.k===c)+1)%TEMALAR.length;
+  temaUygula(TEMALAR[i].k); ayarKoy("tema",TEMALAR[i].k);
+  titre(8); toast("Tema: "+TEMALAR[i].ad,1200); ciz();
+};
+$("#kurBtn").onclick=()=>git("ayar");
+
+$("#fotoInput").onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  toast("Fotoğraf işleniyor…",1200);
+  try{ seciliFoto=await resmiKucult(f); fotoAlanCiz(); }
+  catch(x){ toast("Fotoğraf işlenemedi"); }
+};
+$("#ekleBtn").onclick=soruEkle;
+$("#denemeEkleBtn").onclick=denemeEkle;
+$$("#analizSeg button").forEach(b=>b.onclick=()=>{
+  $$("#analizSeg button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+  analizGorunum=b.dataset.a; cizAnaliz(); window.scrollTo({top:0});
+});
+$$("#p-ekle .seg button").forEach(b=>b.onclick=()=>{
+  $$("#p-ekle .seg button").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+  $("#e-soru").style.display   = b.dataset.e==="soru"?"":"none";
+  $("#e-deneme").style.display = b.dataset.e==="deneme"?"":"none";
+});
+window.addEventListener("resize",()=>{ clearTimeout(window.__rz); window.__rz=setTimeout(()=>{cizAnaliz();cizBugun();},250); });
+window.git=git;
+
+(async function baslat(){
+  navKur();
+  await veriYukle();
+  temaUygula(AYAR.tema||"");
+  try{ if(navigator.storage?.persist) await navigator.storage.persist(); }catch(e){}
+  dersSecKur(); durumKur();
+  cipsKur("#d_sinav",[{k:"TYT",ad:"TYT"},{k:"AYT",ad:"AYT"}],false,AYAR.sonSinav||"TYT");
+  $("#d_sinav").querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+    ayarKoy("sonSinav",c.dataset.v); denemeGirisiKur(); }));
+  denemeGirisiKur();
+  $("#f_tarih").value=bugun(); $("#d_tarih").value=bugun();
+  fotoAlanCiz(); ciz(); gecmisGoster();
+  izinKancasi();
+  yedekRozet();
+  /* Açılışta bekleyen kayıt varsa sessizce yedekle */
+  setTimeout(()=>yedekCalistir("otomatik"),1200);
+  if(location.protocol.startsWith("http")&&"serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  }
+})();
+</script>
+</body>
+</html>
